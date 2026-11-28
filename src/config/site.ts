@@ -180,14 +180,17 @@ export const SERVICE_COUNTIES_SHORT: readonly string[] = SERVICE_COUNTIES.map(
  * checklist is explicit: "Add portal links and Buildium mention only when
  * live", and that now resolves per portal rather than for both at once.
  *
- * The resident URL is the https form on purpose. http 301s to it, so linking
- * http would send every resident through a redirect, over plaintext first.
+ * The resident URL is the login page, not /resident. The latter is a public
+ * "Home" page whose own content links on to /Resident/portal/login, so
+ * sending a tenant there costs them a click on a button that already says
+ * "Access Tenant Portal". It is also the https form on purpose: http 301s
+ * to it, so linking http would add a redirect, over plaintext first.
  */
 type PortalUrl = string | null;
 
 export const PORTALS: { owner: PortalUrl; tenant: PortalUrl } = {
   owner: null,
-  tenant: 'https://antmlndz.managebuilding.com/resident',
+  tenant: 'https://antmlndz.managebuilding.com/Resident/portal/login',
 };
 
 export const OWNER_PORTAL_LIVE = PORTALS.owner !== null;
