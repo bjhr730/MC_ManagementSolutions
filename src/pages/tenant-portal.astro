@@ -40,37 +40,46 @@ import { breadcrumbs } from '~/lib/schema';
   />
 
   <PageHeader
-    eyebrow="Tenant portal"
-    title="Emergency Maintenance Assistance"
-    lead="If you are experiencing an urgent maintenance emergency requiring immediate attention, please contact one of our emergency maintenance providers directly."
+    eyebrow="Residents"
+    title="Access your tenant portal"
+    lead="Pay rent, submit a maintenance request and check your account in the Buildium resident portal. If something is an emergency right now, the numbers are directly below."
   />
 
   {/*
-    The portal comes first as of November 2026.
+    The portal leads the page as of November 2026.
 
     This page was built emergency-first, on the reasoning that it is read by
     a tenant whose ceiling is leaking. That held while the portal did not
     exist and the page was really an emergency-contacts page wearing a
-    portal name. Now the Buildium login works, and most visits here are
-    someone paying rent, so burying the portal under three sections on a
-    page the nav calls "Tenant Portal" was costing the common case to serve
-    the rare one.
+    portal name. Now the Buildium login works and most visits here are
+    someone paying rent.
 
-    The emergency contacts have not moved down far: they are the next thing,
-    still above the fold on a phone, and still buttons rather than prose.
+    The portal section was moved above the contacts earlier, but the page
+    header still read "Emergency Maintenance Assistance" with a lead about
+    urgent emergencies, so the top of the page was still an emergency page
+    and the move had only half happened. The header now says what the page
+    is for, and its last sentence points at the contacts.
+
+    Those contacts have not moved far: they are the next section, and the
+    emergency sentence that used to be the page lead now introduces them,
+    so nothing about reaching someone urgently was lost.
   */}
   <Section labelledby="access-heading">
     <div class="max-w-3xl">
-      <h2 id="access-heading" class="text-h2">Access Your Tenant Portal</h2>
-      <p class="mt-4 leading-relaxed text-ink-muted">
-        Use the link below to access your Buildium Tenant Portal, submit
-        maintenance requests, make rent payments, and view important account
-        information.
-      </p>
+      {/*
+        The heading is visually hidden on purpose. The page header directly
+        above is already "Access your tenant portal"; printing it again as
+        an h2, with a paragraph restating the lead, pushed the button most
+        people come here for down the page to say the same thing twice. It
+        stays in the markup so the section still has an accessible name and
+        the heading outline keeps its shape, but it reads "Portal login"
+        rather than repeating the h1 word for word at a screen reader.
+      */}
+      <h2 id="access-heading" class="sr-only">Portal login</h2>
 
       {
         PORTALS.tenant ? (
-          <p class="mt-8">
+          <p>
             <a
               href={PORTALS.tenant}
               target="_blank"
@@ -110,6 +119,12 @@ import { breadcrumbs } from '~/lib/schema';
 
   <Section tone="muted" labelledby="emergency-heading">
     <h2 id="emergency-heading" class="text-h2">Emergency Maintenance Contacts</h2>
+
+    <p class="mt-4 max-w-3xl leading-relaxed text-ink-muted">
+      If you are experiencing an urgent maintenance emergency requiring
+      immediate attention, please contact one of our emergency maintenance
+      providers directly.
+    </p>
 
     <ul class="mt-8 grid gap-4 sm:grid-cols-3">
       {
