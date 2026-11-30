@@ -37,6 +37,14 @@ marks that carry meaning; `--color-gold-bright` is decoration only.
 Owners make real pricing decisions on those numbers. `astro check` type-checks
 the test files too, so a broken test is a build failure.
 
+**A Tailwind utility beats your component rule, whatever the specificity.**
+Tailwind 4 orders utilities after `@layer components`, so `text-accent` on an
+element wins over `.thing[open] .marker { color: ... }` in that layer. The FAQ
+plus icon was drawn in the accent blue on its own accent-blue background for
+this reason - an open item showed a filled circle with nothing in it, and the
+contrast checker never saw it because it only knows the text pairs it is told
+about. If a state has to change a property, set both states in the same layer.
+
 **Run the contrast checker after touching any colour.** It reads tokens straight
 out of `global.css`. It only knows the pairs it has been told about — if you move
 text onto a new surface, add the pair, or the failure is invisible.

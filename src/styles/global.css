@@ -946,7 +946,15 @@
     transform: translateY(-1px);
   }
 
+  /*
+    The closed colour lives here, not as a text-accent utility on the span.
+    Tailwind v4 orders utilities after @layer components, so the utility beat
+    the [open] rule below whatever the specificity, and an open item drew a
+    blue icon on its own blue background - a filled circle with nothing in
+    it. Both states have to sit in the same layer for the open one to win.
+  */
   .faq-marker {
+    color: var(--color-accent);
     transition:
       transform var(--duration-base) var(--ease-out-quiet),
       background-color var(--duration-base) var(--ease-out-quiet),
