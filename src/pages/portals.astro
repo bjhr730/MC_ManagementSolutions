@@ -48,6 +48,29 @@ const PORTALS_LIVE_EVERYWHERE = OWNER_PORTAL_LIVE && TENANT_PORTAL_LIVE;
               <p class="mt-2 text-sm text-ink-muted">
                 Pay rent and submit maintenance requests.
               </p>
+              {/*
+                Without this the two cards are identical at rest - same
+                background, border and shadow - and the only thing marking
+                this one as a link is the cursor and the card-lift hover,
+                neither of which exists on a touch screen. A resident on a
+                phone could not tell the working card from the one that is
+                only telling them something. Same affordance /services uses.
+              */}
+              <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                Open the resident portal
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="media-card-arrow size-4"
+                >
+                  <path d="M4 10h11M11 6l4 4-4 4" />
+                </svg>
+              </span>
             </a>
           ) : (
             <div class="card">
