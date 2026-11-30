@@ -81,9 +81,23 @@ import { PATHS } from '~/content/home';
     white-space: nowrap;
   }
 
+  /*
+    Centred on purpose, and deliberately without a breakpoint.
+
+    In a row these pills are content-width - 351, 389 and 298px at 1280 -
+    so there is no free space inside them and centring does nothing. Once
+    the group wraps to a stack every pill is stretched to the full column
+    and the labels run to two lines, and left-aligned text then leaves an
+    empty curve on the right while the first character sits against the
+    closing curve on the left. Centring corrects exactly that case and is
+    inert everywhere else, so it needs no media query and stays right at
+    widths nobody has tested.
+  */
   .path-tab {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    text-align: center;
     min-height: 2.75rem;
     padding: 0.5rem 1.125rem;
     border: 1px solid var(--color-control-border);
