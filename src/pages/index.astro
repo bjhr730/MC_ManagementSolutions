@@ -160,6 +160,25 @@ const exampleCost = money(example.lostRent + example.carryingCost);
     class="relative z-10 pb-16 md:pb-20 lg:-mt-20"
     aria-labelledby="path-legend"
   >
+    {/*
+      The band is its own element rather than a background on the section,
+      because the section is lifted 80px onto the hero at lg and a background
+      would paint that rectangle straight over the bottom of the photograph,
+      cutting it off at a hard horizontal line.
+
+      So the band starts where the lift ends: top-20 is 5rem, the exact
+      counterpart of the -mt-20 above. Below lg there is no lift and it
+      covers the whole section.
+
+      Why it is needed at all: the card is --color-surface and the page is
+      --color-page, about 5% apart, so the card stopped reading as a card.
+      --color-surface-band puts roughly 13% between them.
+    */}
+    <div
+      aria-hidden="true"
+      class="absolute inset-x-0 bottom-0 top-0 -z-10 bg-surface-band lg:top-20"
+    ></div>
+
     <div class="container-page">
       <div
         class="panel shadow-overlay"
