@@ -1047,8 +1047,32 @@
     color: var(--color-gold-bright);
   }
 
+  /* The photographs swap by the same mechanism as the panels below. */
+  .svc-photo,
   .svc-panel {
     display: none;
+  }
+
+  .svc-photo:first-of-type {
+    display: block;
+  }
+
+  .svc-picker:has(#home-svc-0:checked) [data-photo='0'],
+  .svc-picker:has(#home-svc-1:checked) [data-photo='1'],
+  .svc-picker:has(#home-svc-2:checked) [data-photo='2'],
+  .svc-picker:has(#home-svc-3:checked) [data-photo='3'],
+  .svc-picker:has(#home-svc-4:checked) [data-photo='4'],
+  .svc-picker:has(#home-svc-5:checked) [data-photo='5'],
+  .svc-picker:has(#home-svc-6:checked) [data-photo='6'] {
+    display: block;
+  }
+
+  .svc-picker:has(input:checked) .svc-photo:first-of-type {
+    display: none;
+  }
+
+  .svc-picker:has(#home-svc-0:checked) [data-photo='0'] {
+    display: block;
   }
 
   .svc-panel:first-of-type {

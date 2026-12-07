@@ -17,7 +17,28 @@ import {
 } from '~/content/home';
 import { Image } from 'astro:assets';
 import heroPhoto from '~/assets/photos/hero.webp';
-import servicesPhoto from '~/assets/photos/neighborhood.webp';
+import svcPropertyOversight from '~/assets/photos/svc-property-oversight.webp';
+import svcRentCollection from '~/assets/photos/svc-rent-collection.webp';
+import svcMaintenance from '~/assets/photos/svc-maintenance.webp';
+import svcTenantRelations from '~/assets/photos/svc-tenant-relations.webp';
+import svcInspections from '~/assets/photos/svc-inspections.webp';
+import svcRenewals from '~/assets/photos/svc-renewals.webp';
+import svcLeasingCoordination from '~/assets/photos/svc-leasing-coordination.webp';
+
+/*
+  One photograph per service, keyed by the slug in content/services.ts so a
+  renamed service fails the build here instead of quietly losing its picture.
+  The picker used to show a single neighbourhood photo whatever was selected.
+*/
+const SERVICE_PHOTOS: Record<string, ImageMetadata> = {
+  'property-oversight': svcPropertyOversight,
+  'rent-collection': svcRentCollection,
+  'maintenance': svcMaintenance,
+  'tenant-relations': svcTenantRelations,
+  'inspections': svcInspections,
+  'renewals': svcRenewals,
+  'leasing-coordination': svcLeasingCoordination,
+};
 import { FEATURED_FAQ } from '~/content/faq';
 import { SERVICES } from '~/content/services';
 import { founderPerson, localBusiness } from '~/lib/schema';
@@ -235,15 +256,32 @@ const exampleCost = money(example.lostRent + example.carryingCost);
         </ul>
       </fieldset>
 
-      <div class="relative overflow-hidden rounded-2xl border border-line">
-        <Image
-          src={servicesPhoto}
-          alt=""
-          widths={[640, 960, 1400]}
-          sizes="(min-width: 1024px) 680px, 92vw"
-          loading="lazy"
-          class="aspect-4/3 w-full object-cover"
-        />
+      {/*
+        The frame carries the aspect ratio now, not the picture, because
+        there are seven pictures stacked in it and only the selected one is
+        displayed. Without a ratio on the frame it would collapse the moment
+        the first photo was hidden.
+
+        display: none means a photo is not fetched until its service is
+        chosen, so landing on this page still costs one image rather than
+        seven. The trade is a brief blank the first time a given service is
+        clicked, which is the right way round for a section most visitors
+        never touch.
+      */}
+      <div class="relative aspect-4/3 overflow-hidden rounded-2xl border border-line">
+        {
+          SERVICES.map((service, i) => (
+            <Image
+              src={SERVICE_PHOTOS[service.slug]!}
+              alt=""
+              data-photo={String(i)}
+              widths={[640, 960, 1400]}
+              sizes="(min-width: 1024px) 680px, 92vw"
+              loading="lazy"
+              class="svc-photo absolute inset-0 h-full w-full object-cover"
+            />
+          ))
+        }
 
         {
           SERVICES.map((service, i) => (
