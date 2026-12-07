@@ -37,6 +37,12 @@ marks that carry meaning; `--color-gold-bright` is decoration only.
 Owners make real pricing decisions on those numbers. `astro check` type-checks
 the test files too, so a broken test is a build failure.
 
+**Check an outbound link by its FINAL url, not its status.** The Buildium
+resident portal moved subdomain in December 2026 and the old one still answers
+200 - it redirects to `/Resident/PublicPages/Error.aspx?errType=InvalidAccount`.
+A `%{http_code}` check called a dead portal healthy. Use `-L` and read
+`%{url_effective}`.
+
 **A Tailwind utility beats your component rule, whatever the specificity.**
 Tailwind 4 orders utilities after `@layer components`, so `text-accent` on an
 element wins over `.thing[open] .marker { color: ... }` in that layer. The FAQ

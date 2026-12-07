@@ -185,12 +185,19 @@ export const SERVICE_COUNTIES_SHORT: readonly string[] = SERVICE_COUNTIES.map(
  * sending a tenant there costs them a click on a button that already says
  * "Access Tenant Portal". It is also the https form on purpose: http 301s
  * to it, so linking http would add a redirect, over plaintext first.
+ *
+ * The subdomain moved from antmlndz to mcmanagementsolutions in December
+ * 2026. Check this one by its FINAL url, not its status: a dead Buildium
+ * account still answers 200 and redirects to
+ * /Resident/PublicPages/Error.aspx?errType=InvalidAccount, so a status
+ * check calls a broken portal healthy. The old subdomain does exactly that
+ * today.
  */
 type PortalUrl = string | null;
 
 export const PORTALS: { owner: PortalUrl; tenant: PortalUrl } = {
   owner: null,
-  tenant: 'https://antmlndz.managebuilding.com/Resident/portal/login',
+  tenant: 'https://mcmanagementsolutions.managebuilding.com/Resident/portal/login',
 };
 
 export const OWNER_PORTAL_LIVE = PORTALS.owner !== null;
