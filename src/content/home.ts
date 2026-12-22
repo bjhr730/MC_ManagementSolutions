@@ -40,10 +40,21 @@
 export const HERO = {
   eyebrow: 'MC Management Solutions · Northern Virginia',
   headline: 'We Manage It Like It’s Ours.',
+  /*
+    The lead used to open plural and close singular - "the same attention
+    we'd give our own" and then "a local real estate broker and investor
+    who understands". Once a reader reaches "a broker ... who", the earlier
+    "we" reads as a cover for one man, which is the impression Antonio
+    wanted gone.
+
+    It now keeps the credential as something the company has - a broker's
+    judgment, an owner's instincts - rather than a person standing behind
+    the sentence, so it claims no headcount in either direction.
+  */
   subhead:
     'Your property deserves the same attention we’d give our own. ' +
-    'Experience personalized management from a local real estate broker ' +
-    'and investor who understands what it means to be an owner.',
+    'We bring a licensed broker’s judgment and an owner’s instincts ' +
+    'to every property we manage in Northern Virginia.',
   primaryCta: {
     label: 'Let’s Talk About Your Property',
     href: '/contact#inquiry',
