@@ -171,9 +171,14 @@ export const SERVICE_COUNTIES_SHORT: readonly string[] = SERVICE_COUNTIES.map(
  * Buildium portals.
  *
  * These were behind one boolean, on the assumption both would arrive
- * together. They did not. Antonio's Buildium subdomain serves the Resident
- * Center and nothing else - every owner path on it returns 404 - so the two
- * are tracked separately and the site tells the truth about each.
+ * together. They did not: the Resident Center went live on its own, so the
+ * two are tracked separately and the site tells the truth about each.
+ *
+ * The owner door is /Manager, found in December 2026 on the resident login
+ * page itself - "Property manager, rental owner, or vendor? Sign in here".
+ * Buildium puts all three behind one sign-in, which is why probing /Owner,
+ * /Owners and /RentalOwner only ever returned 404 and the owner portal
+ * looked as though it did not exist.
  *
  * A portal is live when its URL is set. null means "being set up", and the
  * page says so rather than shipping a button that goes nowhere. The master
@@ -187,16 +192,21 @@ export const SERVICE_COUNTIES_SHORT: readonly string[] = SERVICE_COUNTIES.map(
  * to it, so linking http would add a redirect, over plaintext first.
  *
  * The subdomain moved from antmlndz to mcmanagementsolutions in December
- * 2026. Check this one by its FINAL url, not its status: a dead Buildium
+ * 2026. Check these by their FINAL url, not their status: a dead Buildium
  * account still answers 200 and redirects to
  * /Resident/PublicPages/Error.aspx?errType=InvalidAccount, so a status
  * check calls a broken portal healthy. The old subdomain does exactly that
  * today.
+ *
+ * Link the /Manager entry point, never a URL copied out of a browser after
+ * signing in. Those carry nonce, state, code_challenge and authFlowKey from
+ * one login attempt and stop working within minutes; /Manager mints a fresh
+ * set on every visit.
  */
 type PortalUrl = string | null;
 
 export const PORTALS: { owner: PortalUrl; tenant: PortalUrl } = {
-  owner: null,
+  owner: 'https://mcmanagementsolutions.managebuilding.com/Manager',
   tenant: 'https://mcmanagementsolutions.managebuilding.com/Resident/portal/login',
 };
 

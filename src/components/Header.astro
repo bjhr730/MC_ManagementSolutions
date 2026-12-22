@@ -19,6 +19,8 @@ const isCurrent = (href: string) => path === href;
         PORTAL_LINKS.map((portal) => (
           <a
             href={portal.href}
+            target={portal.href.startsWith('http') ? '_blank' : undefined}
+            rel={portal.href.startsWith('http') ? 'noopener noreferrer' : undefined}
             class="inline-flex h-full items-center text-xs font-medium tracking-wide text-silver-200 underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white"
           >
             {portal.label}
