@@ -181,11 +181,24 @@ export const OWNER_GAINS: readonly { title: string; body: string }[] = [
       'being told after the fact.',
   },
   {
-    title: 'You get someone who knows this market',
+    /*
+      Plural, like the hero. "Antonio is ... He knows ..." put one man in
+      the third card of three, which is the impression Antonio wanted gone.
+
+      The licence stays attached to the broker who leads the firm, not to
+      the firm itself. Every licensing claim on this site sits on a person
+      on purpose: the site also discloses that leasing and tenant placement
+      run through a SEPARATELY licensed brokerage, which says this company
+      is not itself a licensed Virginia real estate firm. "We are a fully
+      licensed firm" would be a new and stronger claim, and false under
+      DPOR advertising rules if that licence does not exist. It can be said
+      plainly here the day Antonio confirms it does.
+    */
+    title: 'You get a local firm that knows this market',
     body:
-      'Antonio is a licensed broker working here every day. He knows ' +
-      'what homes like yours rent for, how long they sit and what a ' +
-      'renewal is worth, so your asking rent is set against what is ' +
-      'happening nearby rather than a guess.',
+      'We work this market every day, led by a licensed Virginia broker. ' +
+      'We know what homes like yours rent for, how long they sit and ' +
+      'what a renewal is worth, so your asking rent is set against what ' +
+      'is happening nearby rather than a guess.',
   },
 ];
