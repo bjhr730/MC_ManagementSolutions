@@ -27,7 +27,18 @@ const serviceLinks = FOOTER_NAV.services.filter(
 
 <footer class="mt-24 bg-navy-800 text-silver-200">
   <div class="container-page py-14">
-    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+    {/*
+      The first column is wider than the other three on purpose.
+
+      Four equal columns gave 260px each to very unequal content: this
+      column carries the address, the phone, the email and the hours, while
+      the three link columns need 93px, 186px and 93px. "Saturday - Sunday:
+      By Appointment Only" needs 271px and wrapped at every width, and
+      "Monday - Friday: 9:00 AM - 5:00 PM" needs 244px and wrapped below
+      about 1280. Widening the column that holds the long strings fixes
+      both without shortening Antonio's wording.
+    */}
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.2fr_1fr]">
       <div>
         <Logo size="md" onDark />
         <p class="mt-4 max-w-xs text-sm leading-relaxed text-silver-300">
