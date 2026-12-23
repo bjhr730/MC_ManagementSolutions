@@ -92,7 +92,7 @@ export const HOURS = {
   heading: 'Business Hours',
   lines: [
     'Monday – Friday: 9:00 AM – 5:00 PM',
-    'Saturday – Sunday: By Appointment',
+    'Saturday – Sunday: By Appointment Only',
   ],
   flexibility: 'Flexible appointments available outside regular business hours.',
   appointments:
