@@ -261,8 +261,20 @@ export const BROKERAGE_SITE: {
   href: string | null;
   brokerage: string;
 } = {
-  href: null, // REPLACE with the real estate website URL
-  brokerage: 'REPLACE — licensed brokerage firm name',
+  /*
+    Metro House, December 2026. Same office as this company - 801 N Pitt
+    St, Suite 120, Alexandria - which is what makes the affiliation real
+    rather than a claim.
+
+    Setting href is what publishes the cross-link on /founder: the page
+    swaps its "not live yet" notice for the button. Their own footer
+    identifies them as "Metro House, Licensed 0226035439 in VA"; that
+    number is deliberately not copied into compliance.ts, because firm
+    identification in Virginia advertising should come from Antonio or
+    DPOR, not from reading a third party's stylesheet.
+  */
+  href: 'https://metrohouserealestate.com/',
+  brokerage: 'Metro House',
 };
 
 /**
