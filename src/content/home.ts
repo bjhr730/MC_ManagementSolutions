@@ -167,11 +167,17 @@ export const OWNER_GAINS_HEADING =
 export const OWNER_GAINS: readonly { title: string; body: string }[] = [
   {
     title: 'You talk to a real person, locally',
+    /*
+      Ended "...the person who picks up runs the company and can give you
+      one" until December 2026. It was the clearest one-man line on the
+      page, and it is gone at Antonio's request; the promise it was making
+      survives in the sentence before it, which is the part an owner cares
+      about.
+    */
     body:
       'Call and you reach someone here in Northern Virginia, not a call ' +
       'center and not a queue. You are not passed between people to get ' +
-      'an answer: the person who picks up runs the company and can give ' +
-      'you one.',
+      'an answer.',
   },
   {
     title: 'You see the numbers before you decide',
