@@ -72,9 +72,18 @@ const serviceLinks = FOOTER_NAV.services.filter(
               </address>
             </dd>
           </div>
+          {/*
+            Every line, not just lines[0]. The weekend line has been in the
+            config all along - "Saturday - Sunday: By Appointment" - and the
+            contact page prints it, but the footer took only the first line,
+            so on every other page the site looked closed at weekends.
+
+            One dt with several dd is the right shape for it: one term, more
+            than one description.
+          */}
           <div class="pt-1 text-silver-300">
             <dt class="sr-only">Hours</dt>
-            <dd>{HOURS.lines[0]}</dd>
+            {HOURS.lines.map((line) => <dd>{line}</dd>)}
           </div>
         </dl>
 
