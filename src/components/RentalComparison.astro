@@ -303,12 +303,9 @@ const panels = [
         });
     };
 
-    let latest = { a: readScenario('a'), b: readScenario('b') };
-
     const render = () => {
       const a = readScenario('a');
       const b = readScenario('b');
-      latest = { a, b };
       const months = period();
       const result = compare(a, b, months);
       setAll('periodMonths', String(result.horizonMonths));
@@ -353,31 +350,6 @@ const panels = [
       inline handler is refused in production; a real listener is not.
     */
     form.addEventListener('submit', (event) => event.preventDefault());
-
-    document
-      .getElementById('send-comparison-figures')
-      ?.addEventListener('click', () => {
-        const months = period();
-        const result = compare(latest.a, latest.b, months);
-        const summary = [
-          'My figures from the rental pricing comparison:',
-          '',
-          `Comparison period: ${months} months`,
-          `Competitive Rent: ${money(latest.a.rent)} per month, leased in ${days(latest.a.vacancyDays)}`,
-          `Premium Rent: ${money(latest.b.rent)} per month, leased in ${days(latest.b.vacancyDays)}`,
-          '',
-          `Competitive Rent, estimated total: ${money(result.a.income)}`,
-          `Premium Rent, estimated total: ${money(result.b.income)}`,
-          '',
-          'I would like a personalized rental evaluation.',
-        ].join('\n');
-
-        try {
-          sessionStorage.setItem('ma:tool-summary', summary);
-        } catch {
-          // Storage blocked; the link still works without the figures.
-        }
-      });
 
     render();
   }

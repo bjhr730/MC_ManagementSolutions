@@ -2,37 +2,24 @@
 /**
  * The invitation that follows each tool.
  *
- * Both routes lead to the same contact form. The difference is that the
- * "rental evaluation" button carries the visitor's figures with it, which is
- * why it takes an id: the tool above wires its own summary to that button.
- * Nothing is collected unless that button is the one they choose, and what
- * travels lands in the message box where they can read and edit it.
+ * One action, as of December 2026. There used to be a second button,
+ * "Request a Personalized Rental Evaluation", which carried the visitor's
+ * figures into the contact form's message box; Antonio asked for it gone
+ * from both tools. With it went the `primary` prop that decided which of
+ * the two was filled, and the paragraph explaining the figures would
+ * travel - that would now be describing something the page cannot do.
+ *
+ * handoffId stays: it still names the heading for aria-labelledby.
  */
 interface Props {
   heading: string;
   /** Rendered as separate paragraphs. */
   body: string[];
-  /** Which action gets the filled button. */
-  primary: 'evaluation' | 'conversation';
-  /** id for the evaluation link, so the tool can attach its figures. */
+  /** Used for the heading id. */
   handoffId: string;
 }
 
-const { heading, body, primary, handoffId } = Astro.props;
-
-const evaluation = {
-  id: handoffId,
-  href: '/contact#inquiry',
-  label: 'Request a Personalized Rental Evaluation',
-};
-const conversation = {
-  id: undefined,
-  href: '/contact',
-  label: "Let's Talk About Your Property",
-};
-
-const first = primary === 'evaluation' ? evaluation : conversation;
-const second = primary === 'evaluation' ? conversation : evaluation;
+const { heading, body, handoffId } = Astro.props;
 ---
 
 <section class="mt-10 rounded-xl bg-band-deep p-8 text-band-deep-soft md:p-12" aria-labelledby={`${handoffId}-heading`}>
@@ -43,27 +30,14 @@ const second = primary === 'evaluation' ? conversation : evaluation;
 
     {body.map((paragraph) => <p class="mt-5 text-lead">{paragraph}</p>)}
 
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-      <a href={first.href} id={first.id} class="btn btn-on-dark w-full sm:w-auto">
-        {first.label}
-      </a>
-      <a
-        href={second.href}
-        id={second.id}
-        class="btn w-full border border-white/40 text-on-band-deep hover:bg-white/10 sm:w-auto"
-      >
-        {second.label}
+    <div class="mt-8">
+      <a href="/contact" class="btn btn-on-dark w-full sm:w-auto">
+        Let&rsquo;s Talk About Your Property
       </a>
     </div>
 
     <p class="mt-4 text-sm">
       No pressure. No obligation. Just a conversation about your investment.
-    </p>
-
-    <p class="mt-5 text-xs leading-relaxed text-band-deep-soft">
-      Choosing a rental evaluation copies the figures above into the message
-      box on our contact form, so you can check them before you send anything.
-      Nothing is collected if you do not.
     </p>
   </div>
 </section>

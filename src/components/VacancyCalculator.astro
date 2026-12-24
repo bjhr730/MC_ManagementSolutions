@@ -284,11 +284,8 @@ const amounts = [
       if (el) el.textContent = value;
     };
 
-    let latest = read();
-
     const render = () => {
       const input = read();
-      latest = input;
       const result = computeVacancy(input);
 
       /*
@@ -337,39 +334,6 @@ const amounts = [
       Here it is a real listener, which the CSP allows.
     */
     form.addEventListener('submit', (event) => event.preventDefault());
-
-    /**
-     * Carry the figures to the contact form, but only when the visitor asks
-     * for a rental evaluation. sessionStorage rather than the URL: these are
-     * someone's property finances and do not belong in a shareable link or a
-     * server log.
-     */
-    document.getElementById('send-vacancy-figures')?.addEventListener('click', () => {
-      const result = computeVacancy(latest);
-      const summary = [
-        'My figures from the vacancy cost calculator:',
-        '',
-        `Monthly asking rent: ${money(latest.rent)}`,
-        `Expected vacancy: ${days(latest.vacancyDays)}`,
-        `Monthly carrying costs: ${money(latest.carrying)}`,
-        `One-time turnover expenses: ${money(latest.turnover)}`,
-        '',
-        `Rent not collected: ${money(result.lostRent)}`,
-        `Ongoing expenses: ${money(result.carryingCost)}`,
-        `Turnover expenses: ${money(result.turnoverCost)}`,
-        `Vacancy-related impact: ${money(result.vacancyCaused)}`,
-        `Combined over the period: ${money(result.totalExposure)}`,
-        '',
-        'I would like a personalized rental evaluation.',
-      ].join('\n');
-
-      try {
-        sessionStorage.setItem('ma:tool-summary', summary);
-      } catch {
-        // Private browsing or blocked storage: the link still works, the
-        // figures just do not travel with it.
-      }
-    });
 
     render();
   }
