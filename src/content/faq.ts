@@ -61,7 +61,6 @@ export const FAQ_SECTIONS: readonly FaqSection[] = [
         a: [
           'No. We believe in earning your business, not locking you into a relationship you’re unhappy with. That’s why we charge $0 in property management termination fees.',
           'If you’re happy, we’d love to continue working together. If you decide it’s time to move on, no hard feelings. Just a handshake and a thank-you for the opportunity.',
-          'Your property. Your choice.',
           'Reasonable notice and any outstanding obligations remain subject to the management agreement.',
         ],
         featured: true,
