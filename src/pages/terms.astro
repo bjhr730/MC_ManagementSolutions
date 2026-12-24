@@ -4,20 +4,16 @@ import Disclosure from '~/components/Disclosure.astro';
 import PageHeader from '~/components/PageHeader.astro';
 import Section from '~/components/Section.astro';
 
-import {
-  LEGAL_LAST_UPDATED,
-  LEGAL_REVIEW_DATE,
-  REVIEW_MODE,
-} from '~/config/compliance';
+import { LEGAL_EFFECTIVE, REVIEW_MODE } from '~/config/compliance';
 import { LEGAL_ENTITY } from '~/config/site';
 
 /*
   Antonio's terms of use, November 2026, replacing the earlier draft. His
   sections map one to one onto the ten that were here; the wording is his.
 
-  There is no date placeholder in his text, and the header keeps the shared
-  mechanism - "Draft - not yet reviewed" until LEGAL_REVIEW_DATE is set. He
-  dated the privacy policy in December 2026 and not this one.
+  Dated "Effective January 2027" in December 2026, from LEGAL_EFFECTIVE,
+  the same constant the privacy policy reads. He dated that one first and
+  this one a few hours later. /fair-housing is still undated.
 
   This page no longer renders PRICING_DISCLOSURE or BROKERAGE_DISCLOSURE.
   Antonio's "Services & Information" and "Real Estate & Leasing Services"
@@ -37,9 +33,7 @@ import { LEGAL_ENTITY } from '~/config/site';
   <PageHeader
     eyebrow="Legal"
     title="Terms of Use"
-    lead={LEGAL_REVIEW_DATE
-      ? `Effective date: ${LEGAL_REVIEW_DATE}`
-      : LEGAL_LAST_UPDATED}
+    lead={`Effective ${LEGAL_EFFECTIVE}`}
   />
 
   <Section>
@@ -50,7 +44,7 @@ import { LEGAL_ENTITY } from '~/config/site';
             <p>
               These terms have not been reviewed by an attorney and are not
               legal advice. Have a qualified Virginia professional review
-              them, and set an effective date, before launch.
+              them before launch.
             </p>
           </Disclosure>
         )

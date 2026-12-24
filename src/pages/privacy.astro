@@ -4,7 +4,7 @@ import Disclosure from '~/components/Disclosure.astro';
 import PageHeader from '~/components/PageHeader.astro';
 import Section from '~/components/Section.astro';
 
-import { PRIVACY_EFFECTIVE, REVIEW_MODE } from '~/config/compliance';
+import { LEGAL_EFFECTIVE, REVIEW_MODE } from '~/config/compliance';
 import { CONTACT, LEGAL_ENTITY } from '~/config/site';
 
 /*
@@ -28,11 +28,14 @@ import { CONTACT, LEGAL_ENTITY } from '~/config/site';
   New, and better: Buildium is named as a third-party platform rather than
   referred to as "our property management portal".
 
-  The effective date is PRIVACY_EFFECTIVE, not LEGAL_REVIEW_DATE, because
-  he dated this document and not the other two. REVIEW_MODE still prints
-  the not-reviewed-by-an-attorney notice above; that notice and an
-  effective date do not sit easily together, and which one goes is his
-  decision, not one to make quietly here.
+  The effective date is LEGAL_EFFECTIVE, not LEGAL_REVIEW_DATE. The two
+  mean different things: Antonio sets when a document takes effect,
+  LEGAL_REVIEW_DATE means an attorney has signed off, and only the first
+  has happened. /terms reads the same constant; /fair-housing is undated.
+
+  REVIEW_MODE still prints the not-reviewed-by-an-attorney notice above,
+  which is accurate and is meant to sit beside the date rather than
+  contradict it - the date is his, the review is still outstanding.
 */
 ---
 
@@ -43,7 +46,7 @@ import { CONTACT, LEGAL_ENTITY } from '~/config/site';
   <PageHeader
     eyebrow="Legal"
     title="Privacy Policy"
-    lead={`Effective ${PRIVACY_EFFECTIVE}`}
+    lead={`Effective ${LEGAL_EFFECTIVE}`}
   />
 
   <Section>

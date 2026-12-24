@@ -144,16 +144,24 @@ export const TERMINATION_QUALIFIER =
 export const LEGAL_REVIEW_DATE: string | null = null;
 
 /*
- * Antonio dated the privacy policy "Effective January 2027" in December
- * 2026. It is deliberately NOT LEGAL_REVIEW_DATE: that constant dates all
- * three legal pages at once, and he dated one. /terms and /fair-housing
- * still read "Draft - not yet reviewed", which is what they are.
+ * Antonio's effective date for the privacy policy and the terms of use,
+ * December 2026. It covered the privacy policy alone for a few hours; he
+ * then dated the terms to match.
  *
- * The date is also a week in the future, which is normal for a policy
- * timed to launch, but means the site currently serves a policy that is
- * not yet in effect.
+ * Deliberately NOT LEGAL_REVIEW_DATE, which still reads null. The two mean
+ * different things and have come apart: this is the date the documents take
+ * effect, which Antonio sets, while LEGAL_REVIEW_DATE means an attorney has
+ * signed off, which has not happened. The pre-launch notices on both pages
+ * still say so.
+ *
+ * /fair-housing is not dated - he has not given it one - so it still reads
+ * "Draft - not yet reviewed".
+ *
+ * The date is a week in the future, which is normal for documents timed to
+ * launch, but means the site currently serves two that are not yet in
+ * effect.
  */
-export const PRIVACY_EFFECTIVE = 'January 2027';
+export const LEGAL_EFFECTIVE = 'January 2027';
 
 export const LEGAL_LAST_UPDATED =
   LEGAL_REVIEW_DATE ?? 'Draft — not yet reviewed';
