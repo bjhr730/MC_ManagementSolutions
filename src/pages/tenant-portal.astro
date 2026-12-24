@@ -4,23 +4,22 @@ import PageHeader from '~/components/PageHeader.astro';
 import Section from '~/components/Section.astro';
 import JsonLd from '~/components/JsonLd.astro';
 
-import {
-  CONTACT,
-  EMERGENCY_MAINTENANCE,
-  LEGAL_ENTITY,
-  PORTALS,
-} from '~/config/site';
+import { CONTACT, PORTALS } from '~/config/site';
 import { breadcrumbs } from '~/lib/schema';
 
 /*
- * The tenant side of the portals, in Antonio's wording, November 2026.
+ * Rebuilt to Antonio's structure, December 2026: portal, maintenance
+ * requests, emergency maintenance, move-in guide.
  *
- * Emergency numbers lead. Everything else on this site is written for an
- * owner deciding whether to hire us; this page is written for a tenant
- * whose ceiling is leaking, and the thing they need is a phone number they
- * can hit with a thumb. That is why the contacts come before the
- * explanation of what counts as an emergency, and why they are buttons
- * rather than a sentence with a link in it.
+ * The page used to lead with three emergency vendor numbers, on the
+ * reasoning that it is read by a tenant whose ceiling is leaking. Antonio
+ * removed them: emergency contacts are property-specific and live in each
+ * tenant's move-in packet, so a sitewide list was the wrong place for them
+ * and could send a tenant to a vendor who does not cover their building.
+ *
+ * That makes this page's emergency section a pointer rather than a contact.
+ * The 911 line is the only number left on it, and it keeps its own styling
+ * so a tenant skimming in a hurry cannot miss it.
  *
  * The Buildium login is gated on PORTALS.tenant being set rather than on a
  * site-wide flag, because the owner portal does not exist yet and the two
@@ -30,55 +29,31 @@ import { breadcrumbs } from '~/lib/schema';
 ---
 
 <BaseLayout
-  title="Tenant Portal"
-  description="Emergency maintenance contacts for residents of MC Management Solutions, what counts as an emergency, and how to submit routine maintenance requests."
+  title="Tenant Resources"
+  description="Resident resources for MC Management Solutions: the Buildium tenant portal, how to submit a maintenance request, and what to do in a maintenance emergency."
 >
   <JsonLd
     slot="head"
-    schema={breadcrumbs([{ name: 'Tenant Portal', path: '/tenant-portal' }])}
+    schema={breadcrumbs([{ name: 'Tenant Resources', path: '/tenant-portal' }])}
   />
 
   <PageHeader
     eyebrow="Residents"
-    title="Access your tenant portal"
-    lead="Pay rent, submit a maintenance request and check your account in the Buildium resident portal. If something is an emergency right now, the numbers are directly below."
+    title="Tenant Resources"
+    lead="Access your tenant portal, submit maintenance requests, and find important information about your rental home."
   />
 
-  {/*
-    The portal leads the page as of November 2026.
-
-    This page was built emergency-first, on the reasoning that it is read by
-    a tenant whose ceiling is leaking. That held while the portal did not
-    exist and the page was really an emergency-contacts page wearing a
-    portal name. Now the Buildium login works and most visits here are
-    someone paying rent.
-
-    The portal section was moved above the contacts earlier, but the page
-    header still read "Emergency Maintenance Assistance" with a lead about
-    urgent emergencies, so the top of the page was still an emergency page
-    and the move had only half happened. The header now says what the page
-    is for, and its last sentence points at the contacts.
-
-    Those contacts have not moved far: they are the next section, and the
-    emergency sentence that used to be the page lead now introduces them,
-    so nothing about reaching someone urgently was lost.
-  */}
-  <Section labelledby="access-heading">
+  <Section labelledby="portal-heading">
     <div class="max-w-3xl">
-      {/*
-        The heading is visually hidden on purpose. The page header directly
-        above is already "Access your tenant portal"; printing it again as
-        an h2, with a paragraph restating the lead, pushed the button most
-        people come here for down the page to say the same thing twice. It
-        stays in the markup so the section still has an accessible name and
-        the heading outline keeps its shape, but it reads "Portal login"
-        rather than repeating the h1 word for word at a screen reader.
-      */}
-      <h2 id="access-heading" class="sr-only">Portal login</h2>
+      <h2 id="portal-heading" class="text-h2">Tenant Portal</h2>
+      <p class="mt-4 leading-relaxed text-ink-muted">
+        Access your account, make rental payments, submit maintenance
+        requests, and review available documents.
+      </p>
 
       {
         PORTALS.tenant ? (
-          <p>
+          <p class="mt-8">
             <a
               href={PORTALS.tenant}
               target="_blank"
@@ -91,8 +66,7 @@ import { breadcrumbs } from '~/lib/schema';
         ) : (
           /*
             No URL exists yet, so there is nothing to link to. Saying that
-            plainly beats a button that goes nowhere, and the phone number
-            is the working alternative in the meantime.
+            plainly beats a button that goes nowhere.
           */
           <div class="mt-8 card">
             <p class="font-semibold text-ink">
@@ -107,8 +81,8 @@ import { breadcrumbs } from '~/lib/schema';
                 href={CONTACT.phoneHref}
                 class="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4"
                 >{CONTACT.phone}</a
-              > during office hours. Emergency maintenance always goes to the
-              numbers on this page.
+              > during office hours. For an emergency, follow the instructions
+              in your move-in packet.
             </p>
           </div>
         )
@@ -116,116 +90,62 @@ import { breadcrumbs } from '~/lib/schema';
     </div>
   </Section>
 
-  <Section tone="muted" labelledby="emergency-heading">
-    <h2 id="emergency-heading" class="text-h2">Emergency Maintenance Contacts</h2>
-
-    <p class="mt-4 max-w-3xl leading-relaxed text-ink-muted">
-      If you are experiencing an urgent maintenance emergency requiring
-      immediate attention, please contact one of our emergency maintenance
-      providers directly.
-    </p>
-
-    <ul class="mt-8 grid gap-4 sm:grid-cols-3">
-      {
-        EMERGENCY_MAINTENANCE.map((contact) => (
-          <li>
-            <a href={contact.href} class="emergency-contact card">
-              <span class="text-sm font-medium text-ink-muted">
-                {contact.label}
-              </span>
-              <span class="mt-2 block font-serif text-h3 text-ink">
-                {contact.phone}
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-
-    <p class="mt-8 max-w-3xl leading-relaxed text-ink-muted">
-      When calling, please identify yourself as a tenant of {LEGAL_ENTITY} and
-      provide your name, property address, unit number (if applicable), and a
-      brief description of the emergency. If the first contact is unavailable,
-      please try another number listed above.
-    </p>
+  <Section tone="muted" labelledby="maintenance-heading">
+    <div class="max-w-3xl">
+      <h2 id="maintenance-heading" class="text-h2">Maintenance Requests</h2>
+      <p class="mt-4 leading-relaxed text-ink-muted">
+        Please submit all routine and non-emergency maintenance requests
+        through your Buildium Tenant Portal. Include a description of the
+        issue and photos, when applicable, to help us coordinate service
+        efficiently.
+      </p>
+    </div>
   </Section>
 
-  <Section labelledby="qualifies-heading">
-    <div class="max-w-3xl space-y-10">
+  <Section labelledby="emergency-heading">
+    <div class="max-w-3xl space-y-8">
       <div>
-        <h2 id="qualifies-heading" class="text-h2">
-          What Qualifies as a Maintenance Emergency?
-        </h2>
+        <h2 id="emergency-heading" class="text-h2">Emergency Maintenance</h2>
         <p class="mt-4 leading-relaxed text-ink-muted">
-          Emergencies include active flooding or major water leaks, sewage
-          backups, electrical hazards, or loss of essential services that
-          creates an immediate safety or habitability concern.
+          For urgent maintenance emergencies requiring immediate attention,
+          please follow the emergency contact instructions provided in your
+          move-in packet.
         </p>
         <p class="mt-4 leading-relaxed text-ink-muted">
-          Please reserve emergency calls for genuine emergencies. Minor
-          repairs, routine appliance issues, and other non-urgent maintenance
-          requests should be submitted through the Tenant Portal.
+          Examples include active flooding, major water leaks, sewage
+          backups, and immediate electrical hazards.
         </p>
       </div>
 
       {/*
-        Set apart from the rest. A tenant skimming this page in a hurry
-        should not be able to miss the line that says to call 911 first.
+        Antonio's third sentence, set apart rather than run in with the two
+        above it. A tenant skimming this page in a hurry should not be able
+        to miss the line that says to call 911, and it is now the only
+        number the page carries.
       */}
       <aside class="danger-note" aria-labelledby="danger-heading">
-        <h2 id="danger-heading" class="text-h3">Immediate Danger?</h2>
+        <h3 id="danger-heading" class="text-h3">Immediate Danger?</h3>
         <p class="mt-3 leading-relaxed">
-          If there is a fire, medical emergency, or immediate threat to life or
-          safety, call <a href="tel:911">911</a> first.
-        </p>
-        <p class="mt-3 leading-relaxed">
-          For suspected gas leaks, leave the building immediately and contact
-          <a href="tel:911">911</a> or your gas utility&rsquo;s emergency line
-          from a safe location.
+          For fire, medical emergencies, or immediate threats to life or
+          safety, call <a href="tel:911">911</a>.
         </p>
       </aside>
     </div>
   </Section>
 
-  <Section tone="muted" labelledby="routine-heading">
+  <Section tone="muted" labelledby="movein-heading">
     <div class="max-w-3xl">
-      <h2 id="routine-heading" class="text-h2">
-        Routine &amp; After-Hours Maintenance
-      </h2>
+      <h2 id="movein-heading" class="text-h2">Your Move-In Guide</h2>
       <p class="mt-4 leading-relaxed text-ink-muted">
-        For all routine and non-emergency maintenance requests, including those
-        occurring outside regular business hours, please submit a request
-        through your Buildium Tenant Portal.
-      </p>
-      <p class="mt-4 leading-relaxed text-ink-muted">
-        Your request will be assigned to a maintenance vendor, who will contact
-        you directly to coordinate service.
-      </p>
-      <p class="mt-4 leading-relaxed text-ink-muted">
-        Submitting requests through Buildium allows us to properly document,
-        track, and coordinate maintenance efficiently.
+        Please refer to your move-in packet for property-specific
+        information, emergency contacts, maintenance procedures, and other
+        important tenancy guidelines.
       </p>
     </div>
   </Section>
-
 </BaseLayout>
 
 <style>
-  /* A phone number is the point of the card, so the whole card is the target. */
-  .emergency-contact {
-    display: block;
-    height: 100%;
-    text-decoration: none;
-    transition:
-      border-color var(--duration-fast, 0.15s) ease,
-      background-color var(--duration-fast, 0.15s) ease;
-  }
-
-  .emergency-contact:hover {
-    border-color: var(--color-accent);
-    background: var(--color-surface-2);
-  }
-
   /*
     The 911 note. --color-cost is the palette's functional "this one matters"
     colour, already used for figures that need to stand out, and it is

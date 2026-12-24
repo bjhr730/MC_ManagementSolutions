@@ -216,23 +216,21 @@ export const TENANT_PORTAL_LIVE = PORTALS.tenant !== null;
 /** Any portal at all: what decides whether /portals is worth linking. */
 export const PORTALS_LIVE = OWNER_PORTAL_LIVE || TENANT_PORTAL_LIVE;
 
-/**
- * After-hours maintenance emergencies, in the order a tenant should try
- * them. These are the vendors' own lines, not the office number, and they
- * are the one thing on this site someone may need at three in the morning.
+/*
+ * EMERGENCY_MAINTENANCE - three vendor lines - was removed in December 2026.
+ * Antonio replaced a sitewide list with the move-in packet, which is
+ * property-specific; a shared list could send a tenant to a vendor who does
+ * not cover their building. The numbers are in git history if they are ever
+ * wanted back.
  */
-export const EMERGENCY_MAINTENANCE = [
-  { label: 'Emergency Contact 1', phone: '(571) 326-8080', href: 'tel:+15713268080' },
-  { label: 'Emergency Contact 2', phone: '(571) 490-4417', href: 'tel:+15714904417' },
-  { label: 'Emergency Contact 3', phone: '(703) 407-6812', href: 'tel:+17034076812' },
-] as const;
 
 /**
  * Resolved portal destinations: the real thing, or the holding page.
  *
  * Tenant Portal goes to /tenant-portal whether or not the portal itself is
- * live, because Antonio put the emergency maintenance numbers behind that
- * link in November 2026 and those are useful now. The Buildium login lives
+ * live. That used to be because the emergency maintenance numbers sat
+ * behind the link; since those went, it is because the page carries the
+ * maintenance-request route and the move-in guide. The Buildium login lives
  * on that page and is still gated on PORTALS_LIVE.
  */
 export const PORTAL_LINKS = [
