@@ -100,11 +100,23 @@ export const PATHS: readonly {
     id: 'already-rented',
     tab: 'Property is rented and I want better management',
     heading: 'Switching is less disruptive than owners expect',
+    /*
+      Antonio's wording, December 2026.
+
+      Note what moved: the old copy hedged the fee claim in place - "no
+      termination fees ON OUR SIDE IF IT LATER TURNS OUT NOT TO BE A FIT" -
+      and this says "No termination fees" flat. compliance.ts carries
+      TERMINATION_QUALIFIER for exactly this claim and says it travels with
+      it everywhere; /management-plans and /why-us print it next to theirs.
+      Here it is not adjacent. It does appear further down this same page,
+      in the FAQ pull-out whose answer ends with it, so the page is not
+      silent on the point - but if the claim should be qualified where it
+      is made, this is the instance to attach it to.
+    */
     body:
-      'Your tenant stays, the lease stays, and we take over the day-to-day ' +
-      'from wherever it currently sits. There are no termination fees on ' +
-      'our side if it later turns out not to be a fit, which is the same ' +
-      'standard we would want as owners ourselves.',
+      'Keep your tenants and existing leases while we seamlessly take ' +
+      'over day-to-day management. No unnecessary disruption. No ' +
+      'termination fees.',
     cta: 'Request a consultation',
     href: '/contact',
     secondary: { label: 'See how management works', href: '/management-plans' },
