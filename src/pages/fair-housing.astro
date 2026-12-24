@@ -57,45 +57,47 @@ import { LEGAL_ENTITY } from '~/config/site';
         )
       }
 
-      <h2>Our Commitment</h2>
+      {/*
+        Antonio's wording, December 2026: four paragraphs, no headings.
+
+        It fixes the bigger of the two things flagged on this page. The
+        reporting route is back - a reader who believes they were treated
+        unfairly can reach the Virginia Fair Housing Office from here again.
+        That link was checked by its final URL, not its status: it resolves
+        to dpor.virginia.gov/FairHousing with no redirect.
+
+        What it costs: the protected-classes list is gone. The page no
+        longer names race, colour, religion, national origin, sex,
+        disability, familial status, elderliness, source of funds, sexual
+        orientation, gender identity or military status - it points at the
+        laws instead of listing what they cover. The reasonable-
+        accommodations sentence and the objective-screening-criteria
+        sentence go with it.
+
+        VA_PROTECTED_CLASSES and EQUAL_HOUSING_FULL stay in compliance.ts.
+        Nothing renders them now, but they are the verified source if the
+        list comes back.
+      */}
       <p>
-        {LEGAL_ENTITY} is committed to providing equal housing opportunities
-        and conducting business in accordance with all applicable federal,
-        state, and local fair housing laws.
+        {LEGAL_ENTITY} is committed to equal housing opportunity and
+        conducting business in accordance with applicable federal, state, and
+        local fair housing laws.
       </p>
       <p>
-        We believe everyone deserves to be treated with fairness, dignity, and
+        We believe in treating all individuals with fairness, dignity, and
         respect throughout the housing process.
       </p>
-
-      <h2>Equal Housing Opportunity</h2>
       <p>
-        We support the principles of equal housing opportunity and do not
-        discriminate on the basis of race, color, religion, national origin,
-        sex, disability, familial status, elderliness, source of funds, sexual
-        orientation, gender identity, military status, or any other
-        characteristic protected by applicable law.
-      </p>
-
-      <h2>Fair &amp; Consistent Practices</h2>
-      <p>
-        We are committed to fair and consistent practices in property
-        marketing, applicant screening, leasing, and property management.
+        We support fair and consistent practices in property marketing,
+        applicant screening, leasing, and property management.
       </p>
       <p>
-        Rental applications are evaluated using objective, consistently
-        applied screening criteria in accordance with applicable fair housing
-        requirements.
-      </p>
-      <p>
-        We also recognize the importance of reasonable accommodations and
-        modifications for individuals with disabilities, as required by law.
-      </p>
-
-      <h2>Our Philosophy</h2>
-      <p>
-        Fairness, professionalism, and respect are fundamental to how we serve
-        property owners, residents, and prospective tenants.
+        For more information, please visit the Virginia Fair Housing Office
+        at <a
+          href="https://www.dpor.virginia.gov/FairHousing"
+          target="_blank"
+          rel="noopener noreferrer">www.dpor.virginia.gov/FairHousing</a
+        >.
       </p>
     </div>
   </Section>
