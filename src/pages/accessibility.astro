@@ -2,7 +2,7 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import PageHeader from '~/components/PageHeader.astro';
 import Section from '~/components/Section.astro';
-import { CONTACT, LEGAL_ENTITY } from '~/config/site';
+import { LEGAL_ENTITY } from '~/config/site';
 
 /*
  * Antonio's wording, November 2026. This replaced a longer statement that
@@ -25,21 +25,27 @@ import { CONTACT, LEGAL_ENTITY } from '~/config/site';
 >
   <PageHeader
     eyebrow="Accessibility"
-    title="Accessibility statement"
-    lead={`${LEGAL_ENTITY} is committed to providing an accessible and user-friendly website for all visitors.`}
+    title="Accessibility Statement"
+    lead={`${LEGAL_ENTITY} strives to make its website and services accessible to all individuals.`}
   />
 
   <Section>
     <div class="prose-site">
+      {/*
+        Antonio's wording, December 2026. The route for someone who cannot
+        use the site changed from a phone number to the contact page.
+
+        That is worth his attention rather than mine to fix: this is the one
+        page whose reader may be unable to use the website, and it now sends
+        them to a page on the website. The phone number is still in the
+        footer of every page, including this one, so it is on screen - just
+        not the route this sentence offers.
+      */}
       <p>
-        We strive to make our website easy to navigate and accessible to
-        individuals with disabilities.
-      </p>
-      <p>
-        If you experience difficulty accessing any part of our website or need
-        assistance obtaining information, please contact us at <a
-          href={CONTACT.phoneHref}>{CONTACT.phone}</a
-        >. We will be happy to assist you.
+        If you experience difficulty accessing our website or need assistance
+        obtaining information, please contact us through our <a
+          href="/contact">Contact page</a
+        >. We are happy to assist.
       </p>
     </div>
   </Section>
