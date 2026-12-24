@@ -2,8 +2,21 @@
  * "Why Choose Us: owner-investor perspective, experience, transparency,
  * personalized attention" (MA_Website_Development_Checklist.pdf).
  *
- * Each reason restates a claim the client already made in writing in the
- * founder bio or the FAQ. Nothing new is asserted about the business.
+ * Antonio's wording, December 2026, replacing the set written from his
+ * founder bio and FAQ. Three things changed beyond the phrasing:
+ *
+ * - It speaks as a company throughout. The old first reason read "Antonio
+ *   is ... He understands ... he makes those same decisions for his own
+ *   properties", four singular references in one paragraph, which was the
+ *   last of those left on the site outside /founder.
+ * - It drops "approximately 60 residential properties". A published door
+ *   count is a factual claim; this makes none.
+ * - It drops "A licensed broker on your property". The credential still
+ *   appears in the home page hero and on /founder.
+ *
+ * Reason 06 states the termination-fee claim flat. The section below the
+ * list on /why-us carries TERMINATION_QUALIFIER beside the fuller version,
+ * so the qualifier is still on the page, just not on the card.
  */
 
 export interface Reason {
@@ -13,47 +26,40 @@ export interface Reason {
 
 export const REASONS: readonly Reason[] = [
   {
-    title: 'An owner\u2019s perspective, not just a manager\u2019s',
+    title: 'An Owner’s Perspective',
     body:
-      'Antonio is a rental property owner and investor himself. He ' +
-      'understands protecting an investment, controlling expenses, ' +
-      'minimizing vacancies, and making informed decisions that support ' +
-      'long-term property value, because he makes those same decisions for ' +
-      'his own properties.',
+      'We approach every property with the mindset of an owner, balancing ' +
+      'rental income, responsible expenses, and long-term property value.',
   },
   {
-    title: 'Experience at both ends of the scale',
+    title: 'Experience Across Portfolios',
     body:
-      'He began by personally overseeing day to day operations in a ' +
-      'portfolio of approximately 60 residential properties, then led an ' +
-      'entire management operation with a much larger portfolio. Neither ' +
-      'a single rental home nor a growing portfolio is unfamiliar territory.',
+      'From individual rental homes to larger residential portfolios, our ' +
+      'experience allows us to adapt to different properties and ownership ' +
+      'goals.',
   },
   {
-    title: 'Transparency as a default, not a request',
+    title: 'Transparency Comes Standard',
     body:
-      'Monthly owner statements, year-end summaries, fees explained clearly ' +
-      'before you sign, and authorization limits you set yourself. Good ' +
-      'news or bad, you always know where your property stands.',
+      'Clear pricing, detailed financial reporting, and proactive ' +
+      'communication keep you informed and in control of your investment.',
   },
   {
-    title: 'Management shaped around you',
+    title: 'Management on Your Terms',
     body:
-      'Some owners want to be closely involved; others prefer to hand it ' +
-      'over entirely. Both are welcome. The management approach is tailored ' +
-      'to your preference rather than forced into one package.',
+      'Whether you prefer to stay involved or take a hands-off approach, ' +
+      'we tailor our management services to your needs.',
   },
   {
-    title: 'A licensed broker on your property',
+    title: 'Local Knowledge. Strategic Decisions.',
     body:
-      'Antonio is a Northern Virginia real estate broker with years of ' +
-      'transaction experience across the local market. Pricing and renewal ' +
-      'decisions are made with that market knowledge behind them.',
+      'Our understanding of the Northern Virginia rental market supports ' +
+      'informed pricing, leasing, and renewal strategies.',
   },
   {
-    title: 'No lock-in',
+    title: 'No Termination Fees',
     body:
-      'Zero property management termination fees. The relationship ' +
-      'continues because it is working, not because of a penalty clause.',
+      'We believe in earning your business through performance, service, ' +
+      'and trust—not termination penalties.',
   },
 ];
