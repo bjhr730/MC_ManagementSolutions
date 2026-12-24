@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import Disclosure from '~/components/Disclosure.astro';
 import JsonLd from '~/components/JsonLd.astro';
 import PageHeader from '~/components/PageHeader.astro';
 import RentalComparison from '~/components/RentalComparison.astro';
@@ -213,26 +212,4 @@ const tools = [
     </div>
   </Section>
 
-  {/*
-    The disclaimer sits last, which is where fine print belongs and where
-    Antonio asked for it.
-
-    It is deliberately after the closing section rather than before it: this
-    page used to end on a note about privacy, and ending on housekeeping
-    rather than on the invitation was the problem with that. Compact and
-    quiet, so it reads as the footnote it is and does not take the closing
-    section's place.
-  */}
-  <Section compact>
-    <div class="max-w-3xl">
-      <Disclosure label="Disclaimer">
-        <p>
-          These calculators provide general estimates for educational
-          purposes only. Results are based on user-provided assumptions and
-          do not constitute financial, tax, legal, or investment advice.
-          Actual rental performance and vacancy periods may vary.
-        </p>
-      </Disclosure>
-    </div>
-  </Section>
 </BaseLayout>
