@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 
 import { PRICING_DISCLOSURE } from '~/config/compliance';
-import { CONTACT } from '~/config/site';
 import ctaPhoto from '~/assets/photos/keys.webp';
 
 /**
@@ -100,15 +99,16 @@ const STEPS = [
           ))
         }
 
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        {/*
+          One action, not two. The "Call ..." button came out in December
+          2026 at Antonio's request. This block is on nine pages, so that
+          removed the phone number from every call to action on the site;
+          it is still in the footer of every page, on /contact, and in the
+          LocalBusiness schema, so it is reachable, just not offered here.
+        */}
+        <div class="mt-8">
           <a href="/contact" class="btn btn-gold w-full sm:w-auto">
             {ctaLabel}
-          </a>
-          <a
-            href={CONTACT.phoneHref}
-            class="btn btn-on-photo w-full sm:w-auto"
-          >
-            Call {CONTACT.phone}
           </a>
         </div>
 
