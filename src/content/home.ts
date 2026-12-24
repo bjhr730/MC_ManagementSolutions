@@ -168,9 +168,14 @@ export const TOOLS_TEASER = {
  * Nothing here states a figure or a promise about fees: those belong in
  * the proposal, and the ones already on the site carry their own hedges.
  */
+/*
+  Antonio's wording, December 2026. It replaces "Experienced enough to
+  manage a large portfolio. Personal enough to care about one home." -
+  the positioning line he picked in November, and the one line on the
+  page that answered the capacity question directly.
+*/
 export const OWNER_GAINS_HEADING =
-  'Experienced enough to manage a large portfolio. ' +
-  'Personal enough to care about one home.';
+  'Different Properties. Different Goals. A Personalized Approach.';
 
 export const OWNER_GAINS: readonly { title: string; body: string }[] = [
   {
