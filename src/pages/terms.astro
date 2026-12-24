@@ -9,17 +9,15 @@ import {
   LEGAL_REVIEW_DATE,
   REVIEW_MODE,
 } from '~/config/compliance';
-import { CONTACT, LEGAL_ENTITY } from '~/config/site';
+import { LEGAL_ENTITY } from '~/config/site';
 
 /*
   Antonio's terms of use, November 2026, replacing the earlier draft. His
   sections map one to one onto the ten that were here; the wording is his.
 
-  "[Insert Business Email]" is not printed at the reader: it reads from
-  CONTACT.email, along with the phone and the entity name, so the page
-  follows the mail domain. There is no date placeholder in his text, and the
-  header keeps the shared mechanism - "Draft - not yet reviewed" until
-  LEGAL_REVIEW_DATE is set.
+  There is no date placeholder in his text, and the header keeps the shared
+  mechanism - "Draft - not yet reviewed" until LEGAL_REVIEW_DATE is set. He
+  dated the privacy policy in December 2026 and not this one.
 
   This page no longer renders PRICING_DISCLOSURE or BROKERAGE_DISCLOSURE.
   Antonio's "Services & Information" and "Real Estate & Leasing Services"
@@ -58,89 +56,48 @@ import { CONTACT, LEGAL_ENTITY } from '~/config/site';
         )
       }
 
-      <h2>About This Website</h2>
-      <p>
-        This website is operated by {LEGAL_ENTITY}, a Virginia limited
-        liability company providing residential property management services
-        throughout Northern Virginia.
-      </p>
+      {/*
+        Antonio's Terms of Use, December 2026: four paragraphs replacing
+        nine sections. What went, all of it his call:
 
-      <h2>Services &amp; Information</h2>
-      <p>
-        The information provided on this website is intended for general
-        informational purposes. Descriptions of services, management
-        approaches, and pricing do not constitute a binding offer or
-        agreement.
-      </p>
-      <p>
-        Property management services and fees may vary based on each
-        property&rsquo;s needs and circumstances. All applicable services,
-        fees, and terms will be reviewed and outlined in a written agreement
-        before services begin.
-      </p>
-      <p>
-        In the event of any differences between information on this website
-        and an executed management agreement, the signed agreement will
-        govern.
-      </p>
+        - Governing Law. The page no longer says Virginia law governs.
+        - Intellectual Property. No claim over the site's content or
+          branding is made anywhere now.
+        - Website Use - the clause prohibiting misuse, fraudulent
+          submissions and interference.
+        - Real Estate & Leasing Services, which printed the brokerage
+          disclosure in the body. That text still reaches this page: the
+          footer carries BROKERAGE_DISCLOSURE on all sixteen pages.
+        - Accuracy of Information, mostly absorbed by his second paragraph.
+        - Contact Us, with the phone number and email.
 
-      <h2>Real Estate &amp; Leasing Services</h2>
-      <p>
-        Certain real estate services, including leasing and tenant placement,
-        are provided through a separately licensed Virginia real estate
-        brokerage.
-      </p>
+        What it gains matters. His third paragraph names CALCULATOR RESULTS
+        and says they do not constitute legal, tax, financial, or investment
+        advice. That sentence left /tools when the foot disclaimer came off
+        earlier this month, and the gap was flagged then; this closes it,
+        and closes it better, because the old wording never mentioned the
+        calculators.
 
-      <h2>Professional Advice</h2>
+        No effective date here - he dated the privacy policy only, so this
+        page still reads "Draft - not yet reviewed".
+      */}
       <p>
-        Information provided on this website is not intended to constitute
-        legal, tax, accounting, or investment advice. Property owners should
-        consult qualified professionals regarding their individual
-        circumstances.
-      </p>
-
-      <h2>Accuracy of Information</h2>
-      <p>
-        We strive to keep the information on this website accurate and up to
-        date. However, services, pricing, policies, and market conditions may
-        change without notice.
-      </p>
-
-      <h2>Third-Party Links</h2>
-      <p>
-        Our website may include links to third-party services, including our
-        property management portal. These websites operate independently and
-        are subject to their own terms and privacy policies.
-      </p>
-
-      <h2>Website Use</h2>
-      <p>
-        Visitors agree not to misuse the website, submit fraudulent
-        information, interfere with its operation, or use its content for
-        unauthorized purposes.
-      </p>
-
-      <h2>Intellectual Property</h2>
-      <p>
-        Unless otherwise indicated, the website&rsquo;s original content,
-        design, branding, and materials are the property of {LEGAL_ENTITY} and
-        may not be reproduced or distributed without permission.
-      </p>
-
-      <h2>Governing Law</h2>
-      <p>
-        These Terms of Use are governed by the laws of the Commonwealth of
-        Virginia.
-      </p>
-
-      <h2>Contact Us</h2>
-      <p>
-        For questions regarding these terms, please contact:
+        This website is operated by {LEGAL_ENTITY} and is intended for
+        general informational purposes.
       </p>
       <p>
-        {LEGAL_ENTITY}<br />
-        Phone: <a href={CONTACT.phoneHref}>{CONTACT.phone}</a><br />
-        Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        Services, pricing, and policies are subject to change and may vary
+        based on individual property circumstances. All services are subject
+        to the applicable written agreement.
+      </p>
+      <p>
+        Website content and calculator results are for informational purposes
+        only and do not constitute legal, tax, financial, or investment
+        advice.
+      </p>
+      <p>
+        External websites and third-party platforms are subject to their own
+        terms and privacy policies.
       </p>
     </div>
   </Section>
