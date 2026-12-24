@@ -59,6 +59,26 @@ export const VA_PROTECTED_CLASSES = [
 ] as const;
 
 /**
+ * MC Management Solutions' own Virginia firm licence, given by Antonio in
+ * December 2026. Shown under the legal name in the footer of every page, at
+ * his instruction: no separate licensing section, and no individual broker
+ * credentials beside it.
+ *
+ * This is the first time the site has asserted that the company itself is a
+ * licensed Virginia real estate firm. Until now its only licensing claim was
+ * that certain services run through a SEPARATELY licensed brokerage, which
+ * reads as the company not holding its own. Both statements now appear on
+ * the site; that is Antonio's to reconcile, not an error introduced here.
+ *
+ * The number is distinct from metroHouse's (0226035439, from their own
+ * footer). Both carry Virginia's 0226 firm-licence prefix.
+ */
+export const FIRM_LICENSE = {
+  label: 'Licensed Virginia Real Estate Firm',
+  number: '0226040625',
+} as const;
+
+/**
  * Brokerage identification. Virginia requires licensed firm identification in
  * real estate advertising, and the site states leasing and tenant placement
  * run through a separately licensed Virginia brokerage.

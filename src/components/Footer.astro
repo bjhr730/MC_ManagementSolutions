@@ -3,6 +3,7 @@ import Logo from './Logo.astro';
 import {
   BROKERAGE_DISCLOSURE,
   EQUAL_HOUSING,
+  FIRM_LICENSE,
   REVIEW_MODE,
 } from '~/config/compliance';
 import {
@@ -240,6 +241,15 @@ const serviceLinks = FOOTER_NAV.services.filter(
       }
       <p>
         &copy; {year} {LEGAL_ENTITY}. All rights reserved.
+      </p>
+      {/*
+        Antonio's line, December 2026. Tight under the legal name rather
+        than spaced like a sibling paragraph, and in the footer's own
+        text-xs / silver-400, so it reads as part of the legal line and not
+        as a licensing section of its own - which he asked it not to be.
+      */}
+      <p class="!mt-1">
+        {FIRM_LICENSE.label} | License No. {FIRM_LICENSE.number}
       </p>
     </div>
   </div>
