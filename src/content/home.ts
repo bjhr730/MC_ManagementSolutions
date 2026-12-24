@@ -60,15 +60,12 @@ export const HERO = {
   },
   secondaryCta: { label: 'Explore Our Services', href: '/services' },
   /*
-    The strip under the buttons. It is the one place the hero says what
-    Antonio is rather than what he does, and it is deliberately two short
-    lines: anything longer competes with the call to action beside it.
+    There was a `trust` strip under the buttons - "Broker-Owned.
+    Investor-Minded." over "Local experience. Personal attention." - and
+    it came out in December 2026 at Antonio's request. It was the one place
+    the hero said what he is rather than what the company does, which sat
+    oddly under a headline and lead that no longer name a person at all.
   */
-  trust: {
-    icon: 'home' as const,
-    title: 'Broker-Owned. Investor-Minded.',
-    body: 'Local experience. Personal attention.',
-  },
 } as const;
 
 /**
