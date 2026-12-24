@@ -4,27 +4,35 @@ import Disclosure from '~/components/Disclosure.astro';
 import PageHeader from '~/components/PageHeader.astro';
 import Section from '~/components/Section.astro';
 
-import {
-  LEGAL_LAST_UPDATED,
-  LEGAL_REVIEW_DATE,
-  REVIEW_MODE,
-} from '~/config/compliance';
+import { PRIVACY_EFFECTIVE, REVIEW_MODE } from '~/config/compliance';
 import { CONTACT, LEGAL_ENTITY } from '~/config/site';
 
 /*
-  Antonio's privacy policy, November 2026, replacing the earlier draft.
+  Antonio's privacy policy, December 2026, replacing his November draft.
 
-  His text carried two placeholders and neither is printed at the reader.
+  Shorter than what it replaces. Sections that are simply gone, each his
+  call and none of them an editing accident:
 
-  "Effective Date: [Insert Date]" uses the mechanism this page already had:
-  LEGAL_REVIEW_DATE is null until an attorney signs off, so the header says
-  "Draft - not yet reviewed" in plain words. Setting that one constant turns
-  every legal page's date on at once. A made-up date on a policy that has
-  not been reviewed would be worse than no date.
+  - "We do not sell your personal information." The new Third-Party
+    Services section says information may be disclosed to provide services
+    or comply with legal obligations; it does not say it is not sold.
+  - Data Security - the "reasonable measures ... no system is completely
+    secure" paragraph. The sensitive-information warning that sat under it
+    survives as a section of its own.
+  - Data Retention - how long anything is kept.
+  - Your Privacy Choices - the right to ask for access, correction or
+    deletion. Virginia's VCDPA only binds businesses well above this one's
+    size, so this is a readability loss rather than a compliance one.
+  - The phone number in Contact Us. Email only now.
 
-  "[Insert Business Email]" is now known, so it reads from CONTACT.email
-  along with the phone number and the legal entity name. If the mail domain
-  changes, this page follows.
+  New, and better: Buildium is named as a third-party platform rather than
+  referred to as "our property management portal".
+
+  The effective date is PRIVACY_EFFECTIVE, not LEGAL_REVIEW_DATE, because
+  he dated this document and not the other two. REVIEW_MODE still prints
+  the not-reviewed-by-an-attorney notice above; that notice and an
+  effective date do not sit easily together, and which one goes is his
+  decision, not one to make quietly here.
 */
 ---
 
@@ -35,9 +43,7 @@ import { CONTACT, LEGAL_ENTITY } from '~/config/site';
   <PageHeader
     eyebrow="Legal"
     title="Privacy Policy"
-    lead={LEGAL_REVIEW_DATE
-      ? `Effective date: ${LEGAL_REVIEW_DATE}`
-      : LEGAL_LAST_UPDATED}
+    lead={`Effective ${PRIVACY_EFFECTIVE}`}
   />
 
   <Section>
@@ -55,81 +61,50 @@ import { CONTACT, LEGAL_ENTITY } from '~/config/site';
         )
       }
 
-      <p>
-        At {LEGAL_ENTITY}, we respect your privacy and are committed to
-        protecting the personal information you share with us.
-      </p>
+      <p>{LEGAL_ENTITY} respects your privacy.</p>
 
       <h2>Information We Collect</h2>
       <p>
-        When you contact us through our website, we may collect your name,
-        email address, phone number, property information, and any additional
-        details you voluntarily provide.
-      </p>
-      <p>
-        We may also collect limited technical information necessary for
-        website security and functionality.
+        We may collect contact information, property details, and other
+        information you voluntarily provide through our website or when
+        contacting us.
       </p>
 
       <h2>How We Use Your Information</h2>
       <p>
-        We use the information you provide to respond to inquiries, discuss
-        our services, communicate with prospective and existing clients, and
-        maintain appropriate business records.
-      </p>
-      <p>We do not sell your personal information.</p>
-
-      <h2>Information Sharing</h2>
-      <p>
-        We may use trusted third-party service providers to operate our
-        website and process inquiries. We may also disclose information when
-        required by law or as necessary to protect our legal rights.
-      </p>
-
-      <h2>Data Security</h2>
-      <p>
-        We take reasonable measures to safeguard personal information.
-        However, no electronic transmission or storage system is completely
-        secure.
-      </p>
-      <p>
-        Please avoid submitting sensitive financial information, Social
-        Security numbers, or other confidential documents through our general
-        contact form.
-      </p>
-
-      <h2>Data Retention</h2>
-      <p>
-        We retain personal information only as long as reasonably necessary
-        for business purposes, legal obligations, and applicable
-        recordkeeping requirements.
-      </p>
-
-      <h2>Your Privacy Choices</h2>
-      <p>
-        You may contact us to request access to, correction of, or deletion
-        of your personal information, subject to applicable legal and
-        recordkeeping requirements.
+        Information provided may be used to respond to inquiries,
+        communicate with you, provide services, and conduct normal business
+        operations.
       </p>
 
       <h2>Third-Party Services</h2>
       <p>
-        Our website may contain links to third-party platforms, including our
-        property management portal. These services operate under their own
-        privacy policies.
+        We may use third-party platforms and service providers, including
+        Buildium, to support our business operations. External platforms may
+        have their own privacy policies.
+      </p>
+      <p>
+        Information may also be disclosed when necessary to provide services
+        or comply with legal obligations.
       </p>
 
-      <h2>Updates to This Policy</h2>
+      <h2>Sensitive Information</h2>
       <p>
-        We may update this Privacy Policy periodically. Any changes will be
-        reflected on this page with an updated effective date.
+        Please do not submit Social Security numbers, banking information,
+        or other sensitive documents through our general website contact
+        forms.
       </p>
 
       <h2>Contact Us</h2>
       <p>
-        {LEGAL_ENTITY}<br />
-        Phone: <a href={CONTACT.phoneHref}>{CONTACT.phone}</a><br />
-        Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        For questions regarding this policy or your personal information,
+        please contact {LEGAL_ENTITY} at <a
+          href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a
+        >.
+      </p>
+      <p>
+        This policy may be updated as our services and business practices
+        evolve.
       </p>
     </div>
   </Section>

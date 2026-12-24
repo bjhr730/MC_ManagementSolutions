@@ -143,5 +143,17 @@ export const TERMINATION_QUALIFIER =
  */
 export const LEGAL_REVIEW_DATE: string | null = null;
 
+/*
+ * Antonio dated the privacy policy "Effective January 2027" in December
+ * 2026. It is deliberately NOT LEGAL_REVIEW_DATE: that constant dates all
+ * three legal pages at once, and he dated one. /terms and /fair-housing
+ * still read "Draft - not yet reviewed", which is what they are.
+ *
+ * The date is also a week in the future, which is normal for a policy
+ * timed to launch, but means the site currently serves a policy that is
+ * not yet in effect.
+ */
+export const PRIVACY_EFFECTIVE = 'January 2027';
+
 export const LEGAL_LAST_UPDATED =
   LEGAL_REVIEW_DATE ?? 'Draft — not yet reviewed';
