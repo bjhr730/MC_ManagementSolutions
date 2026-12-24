@@ -254,36 +254,17 @@ const selects = [
       </p>
     </div>
 
-    <div class="rounded-md bg-surface-2 p-4">
-      <div class="flex gap-3">
-        <input
-          id="consent"
-          name="consent"
-          type="checkbox"
-          value="yes"
-          required
-          checked={v('consent') === 'yes'}
-          aria-invalid={errors.consent ? 'true' : undefined}
-          aria-describedby={errors.consent ? 'consent-error' : undefined}
-          class="size-6 shrink-0 rounded border-line-strong"
-        />
-        <label for="consent" class="text-sm leading-relaxed text-ink">
-          Yes, you may contact me about this inquiry by email or phone.
-          <span aria-hidden="true" class="text-accent">*</span>
-        </label>
-      </div>
-      {errors.consent && <span id="consent-error" class="field-error">{errors.consent}</span>}
-      <p class="mt-3 text-sm font-medium text-ink">
-        Submitting this form does not create any obligation or commitment.
-      </p>
-      <p class="mt-2 text-xs leading-relaxed text-ink-muted">
-        We use what you send here to respond to your inquiry and prepare a
-        proposal. We do not sell it. See our <a
-          href="/privacy"
-          class="underline underline-offset-2">privacy policy</a
-        >.
-      </p>
-    </div>
+    {/*
+      The consent checkbox and the two notes under it came out in December
+      2026 at Antonio's request. It was a required field that gated
+      submission; it was never written to the database, so no stored record
+      of permission was lost with it - there had not been one.
+
+      What the form no longer collects is an explicit "you may contact me by
+      email or phone". The privacy policy still describes what is done with
+      an enquiry, and the footer links to it from every page, but the form
+      itself no longer says so or links there.
+    */}
 
     {/* Honeypot. Hidden from sight and from assistive technology. */}
     <div class="hp-field" aria-hidden="true">

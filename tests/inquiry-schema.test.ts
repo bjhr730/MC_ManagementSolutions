@@ -22,14 +22,13 @@ const valid = {
   name: 'Jordan Reyes',
   email: 'jordan@example.com',
   phone: '(703) 555-0184',
-  consent: 'yes',
 };
 
 const parse = (over: Record<string, unknown> = {}) =>
   inquirySchema.safeParse({ ...valid, ...over });
 
 describe('the minimum viable enquiry', () => {
-  test('accepts name, email, phone and consent alone', () => {
+  test('accepts name, email and phone alone', () => {
     const r = parse();
     assert.ok(r.success, JSON.stringify(r.success ? {} : r.error.issues));
   });
@@ -95,21 +94,11 @@ describe('required fields', () => {
     }
   });
 
-  test('consent must be explicitly yes', () => {
-    assert.ok(!parse({ consent: undefined }).success);
-    assert.ok(!parse({ consent: 'no' }).success);
-    assert.ok(!parse({ consent: 'on' }).success);
-    assert.ok(parse({ consent: 'yes' }).success);
-  });
-
-  test('a rejected consent explains itself in plain words', () => {
-    const r = parse({ consent: undefined });
-    assert.ok(!r.success);
-    if (r.success) return;
-    const issue = r.error.issues.find((i) => i.path[0] === 'consent');
-    assert.ok(issue);
-    assert.match(issue.message, /confirm we may contact you/i);
-  });
+  /*
+    The two consent tests that stood here were removed with the field in
+    December 2026. They asserted that submission required an explicit
+    "yes" and that refusing it said so in plain words.
+  */
 });
 
 describe('optional fields still validate when supplied', () => {

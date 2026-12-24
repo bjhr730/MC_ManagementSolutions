@@ -82,11 +82,6 @@ export const inquirySchema = z.object({
   occupancy: optionalChoice(OCCUPANCY),
   timeline: optionalChoice(TIMELINES),
   message: z.string().trim().max(4000).optional(),
-  consent: z.literal('yes', {
-    errorMap: () => ({
-      message: 'Please confirm we may contact you about your inquiry.',
-    }),
-  }),
 });
 
 export type InquiryInput = z.infer<typeof inquirySchema>;
@@ -114,7 +109,6 @@ const FIELD_NAMES = [
   'occupancy',
   'timeline',
   'message',
-  'consent',
 ] as const;
 
 function readValues(form: FormData): FormValues {
