@@ -196,23 +196,18 @@ export const OWNER_GAINS: readonly { title: string; body: string }[] = [
   },
   {
     /*
-      Plural, like the hero. "Antonio is ... He knows ..." put one man in
-      the third card of three, which is the impression Antonio wanted gone.
-
-      The licence stays attached to the broker who leads the firm, not to
-      the firm itself. Every licensing claim on this site sits on a person
-      on purpose: the site also discloses that leasing and tenant placement
-      run through a SEPARATELY licensed brokerage, which says this company
-      is not itself a licensed Virginia real estate firm. "We are a fully
-      licensed firm" would be a new and stronger claim, and false under
-      DPOR advertising rules if that licence does not exist. It can be said
-      plainly here the day Antonio confirms it does.
+      Antonio's wording, December 2026, in the parallel style the hero now
+      uses. It drops "led by a licensed Virginia broker", which was here to
+      keep the licence attached to a person: every licensing claim on this
+      site sits on one deliberately, because the site also discloses that
+      leasing and tenant placement run through a SEPARATELY licensed
+      brokerage. Dropping a claim is safe - it is only adding "we are a
+      licensed firm" that would need the firm licence to exist first.
     */
-    title: 'You get a local firm that knows this market',
+    title: 'Local Expertise. Smarter Decisions.',
     body:
-      'We work this market every day, led by a licensed Virginia broker. ' +
-      'We know what homes like yours rent for, how long they sit and ' +
-      'what a renewal is worth, so your asking rent is set against what ' +
-      'is happening nearby rather than a guess.',
+      'Our in-depth knowledge of the Northern Virginia rental market ' +
+      'allows us to make informed pricing, leasing, and renewal decisions ' +
+      'that maximize rental potential and minimize vacancy.',
   },
 ];
