@@ -232,10 +232,20 @@ const serviceLinks = FOOTER_NAV.services.filter(
       <p>{BROKERAGE_DISCLOSURE}</p>
       {
         REVIEW_MODE && (
+          /*
+            Narrowed in December 2026. It used to say licensing, brokerage
+            and fair housing disclosures "are placeholders". None of them is
+            any more: the firm licence is Antonio's real number, the
+            brokerage is named, and the fair housing text is his with a
+            working DPOR link. Calling real text a placeholder, directly
+            above a real licence number, undercut both.
+
+            What is still true, and all this now claims, is that none of it
+            has been through a Virginia professional.
+          */
           <p class="font-semibold text-gold-300">
-            Pre-launch draft: licensing, brokerage and fair housing disclosures
-            on this site are placeholders pending review by a qualified
-            Virginia professional.
+            Pre-launch: the legal and disclosure text on this site has not
+            been reviewed by a qualified Virginia professional.
           </p>
         )
       }
