@@ -26,16 +26,16 @@ const c = compare(EXAMPLE_A, EXAMPLE_B, HORIZON_MONTHS);
 const panels = [
   {
     key: 'a',
-    name: 'Rent sooner',
-    tagline: 'Lower rent, potentially leased quicker',
+    name: 'Competitive Rent',
+    tagline: 'Focus on market competitiveness and tenant demand.',
     scenario: EXAMPLE_A,
     result: c.a,
     accent: 'border-blue-500',
   },
   {
     key: 'b',
-    name: 'Wait for more',
-    tagline: 'Higher rent, potentially longer empty',
+    name: 'Premium Rent',
+    tagline: 'Focus on achieving a higher rental rate.',
     scenario: EXAMPLE_B,
     result: c.b,
     accent: 'border-gold',
@@ -57,40 +57,39 @@ const panels = [
               {panel.name}: {panel.tagline}
             </legend>
 
-            <div class="flex items-baseline justify-between gap-3">
-              <p class="font-serif text-h3 font-semibold text-ink">{panel.name}</p>
-              <p class="text-sm font-medium text-ink-muted">{panel.tagline}</p>
-            </div>
+            {/*
+              Stacked, not side by side. The taglines used to be three-word
+              fragments that sat on the same row as the name; these are
+              sentences and would squeeze it.
+            */}
+            <p class="font-serif text-h3 font-semibold text-ink">{panel.name}</p>
+            <p class="mt-1 text-sm font-medium text-ink-muted">{panel.tagline}</p>
 
             <div class="mt-5 space-y-4">
               <div>
+                {/*
+              The label carries the unit now, so the $ that used to sit
+              inside the field has gone: showing it twice reads as a slip.
+            */}
                 <label for={`c-${panel.key}-rent`} class="field-label">
-                  Monthly rent
+                  Monthly Rent ($)
                 </label>
-                <div class="relative">
-                  <span
-                    aria-hidden="true"
-                    class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted"
-                  >
-                    $
-                  </span>
-                  <input
-                    id={`c-${panel.key}-rent`}
-                    name={`${panel.key}Rent`}
-                    type="number"
-                    inputmode="numeric"
-                    min="0"
-                    step="25"
-                    placeholder="Enter an amount"
-                    class="field-input tabular-nums pl-7"
-                  />
-                </div>
+                <input
+                  id={`c-${panel.key}-rent`}
+                  name={`${panel.key}Rent`}
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  step="25"
+                  placeholder="Enter an amount"
+                  class="field-input tabular-nums"
+                />
               </div>
 
               <div>
                 <div class="flex items-baseline justify-between gap-3">
                   <label for={`c-${panel.key}-vacancy`} class="field-label mb-0">
-                    Days until leased
+                    Estimated Days to Lease
                   </label>
                   <output
                     for={`c-${panel.key}-vacancy`}
@@ -158,7 +157,7 @@ const panels = [
       assumed to cover that window, which is what the note below says.
     */}
     <div class="mt-6 max-w-xs">
-      <label for="c-period" class="field-label">Comparison period</label>
+      <label for="c-period" class="field-label">Comparison Period</label>
       <select id="c-period" name="period" class="field-input">
         {COMPARISON_PERIODS.map((term) => (
           <option value={term} selected={term === HORIZON_MONTHS}>
@@ -177,30 +176,28 @@ const panels = [
         the comparison will appear here.
       </p>
 
+      {/*
+        Two totals and nothing else, to Antonio's mock-up of December 2026.
+
+        What went: a "Difference, in favor of ..." row, and a whole box
+        headed "How Long Can You Afford to Wait?" that worked out how many
+        further days the higher rent could absorb. Both were accurate. Both
+        also answered the question for the owner, and his reasoning for the
+        change is that the tool should stay neutral rather than appear to
+        push the lower rent. compare() still returns difference,
+        breakEvenExtraDays and winner; nothing reads them now.
+      */}
       <section
         aria-labelledby="cmp-verdict"
         class="cmp-results rounded-lg bg-surface-2 p-6 md:p-7"
       >
-        {/*
-          Figures, and no verdict.
-
-          Antonio's instruction was to put the number in front of the owner
-          and let them decide. The heading used to read "Waiting earns about
-          $99 more", which is true but draws the conclusion for them, and a
-          tool that keeps concluding for people reads as one that wants a
-          particular answer. The heading is a label now; the three rows are
-          the whole result; the box below invites the conversation where
-          judgement actually belongs.
-        */}
         <h3 id="cmp-verdict" class="font-serif text-h3 font-semibold text-ink">
-          Projected rental income over <span data-out="periodMonths"
-            >{c.horizonMonths}</span
-          > months
+          Estimated total rental income
         </h3>
 
         <dl class="mt-6 space-y-4">
           <div class="flex items-baseline justify-between gap-4">
-            <dt class="text-ink-muted">Rent sooner</dt>
+            <dt class="text-ink-muted">Competitive Rent</dt>
             <dd
               class="font-serif text-h3 font-semibold tabular-nums text-ink"
               data-out="totalA"
@@ -209,7 +206,7 @@ const panels = [
             </dd>
           </div>
           <div class="flex items-baseline justify-between gap-4">
-            <dt class="text-ink-muted">Wait for more</dt>
+            <dt class="text-ink-muted">Premium Rent</dt>
             <dd
               class="font-serif text-h3 font-semibold tabular-nums text-ink"
               data-out="totalB"
@@ -217,64 +214,26 @@ const panels = [
               {money(c.b.income)}
             </dd>
           </div>
-          <div
-            class="flex items-baseline justify-between gap-4 border-t border-line pt-4"
-          >
-            <dt class="font-medium text-ink" data-out="differenceLabel">
-              Difference, in favor of waiting
-            </dt>
-            <dd
-              class="font-serif text-h3 font-semibold tabular-nums text-band-text"
-              data-out="difference"
-            >
-              {money(Math.abs(c.difference))}
-            </dd>
-          </div>
         </dl>
 
-      </section>
-
-      <section
-        aria-labelledby="cmp-breakeven"
-        class="cmp-results rounded-lg border border-line p-6 md:p-7"
-      >
-        <h3 id="cmp-breakeven" class="font-serif text-h3 font-semibold text-ink">
-          How Long Can You Afford to Wait?
-        </h3>
-
-        {/*
-          The figure is how many days BEYOND scenario B's own estimate the
-          owner could keep waiting. The arithmetic was right; the old label,
-          "Break-even additional vacancy", did not say what it was additional
-          to, which is what made Antonio read it as a total.
-        */}
-        {/*
-          One sentence with the number inside it, rather than a label, a
-          figure and an explanation of what the label meant.
-
-          The paragraph of assumptions that used to close this box repeated,
-          nearly word for word, the "What these tools assume" section further
-          down the same page. Saying it twice did not make it truer and it
-          buried the one number the box exists to give.
-        */}
-        <p class="mt-4 text-sm font-semibold uppercase tracking-[0.08em] text-ink-muted">
-          You could wait about
-        </p>
-        <p
-          class="mt-1 font-serif text-h2 font-semibold tabular-nums text-band-text"
-          data-out="breakEven"
-        >
-          {days(c.breakEvenExtraDays)}
-        </p>
-        <p class="mt-3 text-sm leading-relaxed text-ink" data-out="breakEvenNote">
-          longer than the {days(c.b.vacancyDays)} you entered, before the
-          higher rent stops being worth it — about {days(
-            c.b.vacancyDays + c.breakEvenExtraDays
-          )} empty in total.
+        <p class="mt-6 border-t border-line pt-4 text-sm leading-relaxed text-ink-muted">
+          Estimates assume continuous occupancy after leasing and exclude
+          operating expenses.
         </p>
       </section>
     </output>
   </form>
+
+  {/*
+    Antonio's closing note, December 2026. It is the counterweight to a
+    calculator: the figures above compare two rents over one window, and
+    this says plainly that the window is not the whole decision.
+  */}
+  <p class="mt-8 max-w-3xl leading-relaxed text-ink-muted">
+    Every property is different. The right pricing strategy depends on
+    market conditions, property condition, occupancy, timing, and your
+    long-term investment goals.
+  </p>
 
   <noscript>
     <p class="mt-6 rounded-md bg-surface-3 px-4 py-3 text-sm text-ink">
@@ -384,28 +343,6 @@ const panels = [
 
       set('totalA', money(result.a.income));
       set('totalB', money(result.b.income));
-
-      /*
-        The difference, named but not judged. "In favor of" states which
-        way the gap runs; it does not tell the owner what to do about it.
-      */
-      set('difference', money(Math.abs(result.difference)));
-      set(
-        'differenceLabel',
-        result.winner === 'tie'
-          ? 'Difference'
-          : result.winner === 'a'
-            ? 'Difference, in favor of renting sooner'
-            : 'Difference, in favor of waiting'
-      );
-
-      set('breakEven', days(result.breakEvenExtraDays));
-      set(
-        'breakEvenNote',
-        result.bAlreadyBehind
-          ? 'Waiting is already behind at these figures, so there is no extra time to absorb.'
-          : `longer than the ${days(result.b.vacancyDays)} you entered, before the higher rent stops being worth it ${'—'} about ${days(result.b.vacancyDays + result.breakEvenExtraDays)} empty in total.`
-      );
     };
 
     form.addEventListener('input', render);
@@ -426,13 +363,11 @@ const panels = [
           'My figures from the rental pricing comparison:',
           '',
           `Comparison period: ${months} months`,
-          `Rent sooner: ${money(latest.a.rent)} per month, leased in ${days(latest.a.vacancyDays)}`,
-          `Wait for more: ${money(latest.b.rent)} per month, leased in ${days(latest.b.vacancyDays)}`,
+          `Competitive Rent: ${money(latest.a.rent)} per month, leased in ${days(latest.a.vacancyDays)}`,
+          `Premium Rent: ${money(latest.b.rent)} per month, leased in ${days(latest.b.vacancyDays)}`,
           '',
-          `Renting sooner earns: ${money(result.a.income)}`,
-          `Waiting earns: ${money(result.b.income)}`,
-          `Difference: ${money(Math.abs(result.difference))} in favor of ${result.winner === 'a' ? 'renting sooner' : 'waiting'}`,
-          `Additional days you could wait beyond the estimate: ${days(result.breakEvenExtraDays)}`,
+          `Competitive Rent, estimated total: ${money(result.a.income)}`,
+          `Premium Rent, estimated total: ${money(result.b.income)}`,
           '',
           'I would like a personalized rental evaluation.',
         ].join('\n');
