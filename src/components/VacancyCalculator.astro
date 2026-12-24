@@ -137,9 +137,16 @@ const amounts = [
       </div>
 
       <output for="vacancy-form" aria-live="polite" class="block">
+        {/*
+          Antonio's wording, December 2026. Worth knowing what it stopped
+          saying: the results appear only once BOTH a rent and a vacancy
+          length are above zero, and the old line named those two fields.
+          "Your property details" does not, so someone who fills in rent
+          alone sees this message unchanged and is not told why.
+        */}
         <p class="calc-empty rounded-lg bg-surface-2 p-6 text-ink-muted md:p-7">
-          Enter a monthly rent and how long you expect the property to sit
-          empty, and the numbers will appear here.
+          Enter your property details to explore how different vacancy
+          scenarios may impact your rental income and expenses.
         </p>
 
         <section
