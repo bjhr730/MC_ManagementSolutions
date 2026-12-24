@@ -274,7 +274,17 @@ export const BROKERAGE_SITE: {
     DPOR, not from reading a third party's stylesheet.
   */
   href: 'https://metrohouserealestate.com/',
-  brokerage: 'Metro House',
+  /*
+   * Antonio's spelling, December 2026: lowercase m, as the brokerage's own
+   * site styles it in its page title. Their footer licence line reads
+   * "Metro House" instead, so the legal firm name and the brand styling may
+   * not be the same string - worth confirming before launch, since this is
+   * firm identification in real estate advertising.
+   *
+   * Nothing on the site starts a sentence with it, so the lowercase m never
+   * lands at a capital position. Check that if you reuse this constant.
+   */
+  brokerage: 'metroHouse Real Estate',
 };
 
 /**

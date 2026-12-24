@@ -8,8 +8,11 @@
  * checklist item "Confirm actual services: align descriptions with
  * operational capacity and licensed activities" is still open.
  *
- * `brokerage: true` marks the services a licensed brokerage provides, and
- * those render with BROKERAGE_DISCLOSURE attached.
+ * `brokerage: true` marks the services a licensed brokerage provides. It no
+ * longer renders anything: /services carries one named disclosure below the
+ * list instead of repeating a box on each flagged service (December 2026, at
+ * Antonio's request). The flag is kept because it records which services
+ * require a licence, which is the fact the disclosure exists for.
  *
  * The customer-facing copy stopped naming the affiliated brokerage mid
  * sentence in November 2026, at Antonio's request - it read as a hedge in

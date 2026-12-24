@@ -1,14 +1,13 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Cta from '~/components/Cta.astro';
-import Disclosure from '~/components/Disclosure.astro';
 import Icon from '~/components/Icon.astro';
 import JsonLd from '~/components/JsonLd.astro';
 import PageHeader from '~/components/PageHeader.astro';
 import Section from '~/components/Section.astro';
 
 import { SERVICES } from '~/content/services';
-import { BROKERAGE_DISCLOSURE } from '~/config/compliance';
+import { BROKERAGE_SITE } from '~/config/site';
 import { breadcrumbs } from '~/lib/schema';
 ---
 
@@ -129,18 +128,48 @@ import { breadcrumbs } from '~/lib/schema';
                   ))}
                 </ul>
 
-                {service.brokerage && (
-                  <div class="mt-6">
-                    <Disclosure label="Brokerage" pending>
-                      <p>{BROKERAGE_DISCLOSURE}</p>
-                    </Disclosure>
-                  </div>
-                )}
               </div>
             </div>
           </article>
         ))
       }
+    </div>
+
+    {/*
+      One disclosure, below the last brokerage service, instead of the same
+      box repeated on each of them. It sits INSIDE the services section: as
+      its own section it inherited both sections' padding and floated in
+      about 150px of empty space, which read as unrelated to the list.
+
+      Antonio's wording and his structure, December 2026. It names the firm,
+      which is what Virginia asks of real estate advertising and what the old
+      text could not do while BROKERAGE_SITE had no name in it. The firm name
+      and link come from that config, so this and the cross-links on /founder
+      and /about cannot drift apart.
+
+      It is plain prose rather than a pending-review Disclosure. The review
+      flag was there because the brokerage could not be identified; now it
+      can.
+    */}
+    <div class="mt-16 max-w-3xl border-t border-line pt-10">
+      <h2 id="brokerage-heading" class="text-h3">
+        Real Estate Brokerage Services
+      </h2>
+      <p class="mt-4 leading-relaxed text-ink-muted">
+        Leasing and tenant placement services requiring a real estate
+        license are provided through {BROKERAGE_SITE.brokerage}, a
+        separately licensed Virginia real estate brokerage.
+      </p>
+      {BROKERAGE_SITE.href && (
+        <a
+          href={BROKERAGE_SITE.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent underline underline-offset-4"
+        >
+          Learn More About {BROKERAGE_SITE.brokerage}
+        </a>
+      )}
     </div>
   </Section>
 
