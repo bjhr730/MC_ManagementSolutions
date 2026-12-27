@@ -16,7 +16,18 @@
  *
  * Set SITE_INDEXABLE="true" in the production environment at launch.
  */
-export const INDEXABLE: boolean = import.meta.env.SITE_INDEXABLE === 'true';
+/*
+  String() is not decoration. Vite parses env values that look like literals,
+  so SITE_INDEXABLE="true" arrives here as the BOOLEAN true, while the same
+  variable read through process.env is the STRING "true". The original
+  `=== 'true'` compared a boolean against a string, never matched, and left
+  the site noindex even when the variable was set correctly in production -
+  with a green build either way, because nothing here can fail. Launch day
+  found it. String() accepts both forms; an unset variable stringifies to
+  "undefined" and stays false, which is the safe direction.
+*/
+export const INDEXABLE: boolean =
+  String(import.meta.env.SITE_INDEXABLE) === 'true';
 
 export const SITE_URL: string = (
   import.meta.env.SITE_URL ?? 'https://replace-me.example.com'
