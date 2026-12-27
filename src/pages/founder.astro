@@ -11,7 +11,7 @@ import {
   FOUNDER_ROLE,
   FOUNDER_SECTIONS,
 } from '~/content/founder';
-import { BROKERAGE_SITE, LEGAL_ENTITY } from '~/config/site';
+import { BROKERAGE_SITE } from '~/config/site';
 import { REVIEW_MODE } from '~/config/compliance';
 import { breadcrumbs, founderPerson } from '~/lib/schema';
 
@@ -72,9 +72,12 @@ const showBrokerage = brokerageReady || REVIEW_MODE;
       }
     </div>
 
-    <p class="mt-14 max-w-2xl text-sm text-ink-muted">
-      {FOUNDER_NAME} is the founder of {LEGAL_ENTITY}.
-    </p>
+    {/*
+      The standalone "X is the founder of Y" line was dropped at Antonio's
+      request. It restated what his own "The Vision Behind" section already
+      says in better words, and the firm is still identified: the sitewide
+      footer carries the legal entity and the licence number on every page.
+    */}
   </Section>
 
   {
