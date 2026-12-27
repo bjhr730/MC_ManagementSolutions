@@ -5,9 +5,10 @@ import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 
-// Placeholder until the real domain is registered. Set SITE_URL in the
-// environment (and in Vercel) and nothing else needs to change: canonical
-// tags, sitemap.xml, robots.txt and Open Graph URLs all read from here.
+// SITE_URL is set in Vercel to the registered domain; this fallback only
+// applies to a local build with no .env. Nothing else needs to change when it
+// moves: canonical tags, sitemap.xml, robots.txt and Open Graph URLs all read
+// from here.
 const site = process.env.SITE_URL || 'https://replace-me.example.com';
 
 /**
@@ -101,6 +102,41 @@ function launchPreflight() {
             'EMAIL_DOMAIN in src/config/site.ts is still a placeholder, so the ' +
               'contact addresses in the footer, on the contact page and in the ' +
               'legal pages would reach nobody.'
+          );
+        }
+
+        /*
+          REVIEW_MODE puts a banner on every page saying the legal text has
+          not been reviewed by a qualified Virginia professional. None of the
+          checks above would stop that going public, and it is small grey text
+          at the foot of the page that everyone stops seeing after a while.
+          Read out of the file for the same reason as EMAIL_DOMAIN above: this
+          config is .mjs and the constant is TS. Unreadable counts as a
+          problem, so a rename here fails the launch rather than passing it.
+        */
+        let reviewMode = '';
+        try {
+          const complianceSource = readFileSync(
+            'src/config/compliance.ts',
+            'utf8'
+          );
+          const matched = complianceSource.match(
+            /export const REVIEW_MODE = (true|false)/
+          );
+          reviewMode = matched ? matched[1] : '';
+        } catch {
+          reviewMode = '';
+        }
+
+        if (reviewMode !== 'false') {
+          problems.push(
+            reviewMode === 'true'
+              ? 'REVIEW_MODE in src/config/compliance.ts is still true, so every ' +
+                  'page would carry the banner saying the legal text has not been ' +
+                  'reviewed by a qualified Virginia professional. Set it to false ' +
+                  'once the disclosures have been signed off.'
+              : 'REVIEW_MODE could not be read from src/config/compliance.ts, so ' +
+                  'whether the pre-launch legal banner would ship is unknown.'
           );
         }
 
