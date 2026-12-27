@@ -3,17 +3,22 @@
  *
  * IMPORTANT — read before launch.
  *
- * The master checklist says to "Review legal disclosures with qualified
+ * The master checklist said to "Review legal disclosures with qualified
  * Virginia professional" and to "Confirm Virginia licensing, DPOR advertising,
- * brokerage disclosures". None of that is done yet, so the entity-specific
- * strings below are placeholders rather than invented facts: a licence number
- * or brokerage name made up to look complete would be worse than a blank.
+ * brokerage disclosures".
  *
- * `REVIEW_MODE = true` renders a visible banner on every page carrying
- * unreviewed disclosure text, so nothing ships silently. Set it to false only
- * once a Virginia attorney or broker has signed off on this file.
+ * Read this before trusting the text below: NO ATTORNEY REVIEW HAS HAPPENED.
+ * The site launched on 27 December 2026 with Antonio's own wording, his own
+ * decision, relayed and recorded here so nobody later mistakes the absence of
+ * the banner for a sign-off. The entity name, the brokerage and the licence
+ * number are his, given directly; they are facts he supplied, not findings
+ * anyone verified against DPOR.
+ *
+ * `REVIEW_MODE = true` puts a visible banner on every page carrying this text.
+ * It is false because the site is live, not because the text was reviewed.
+ * Turn it back on if the disclosures are rewritten and need another look.
  */
-export const REVIEW_MODE = true;
+export const REVIEW_MODE = false;
 
 /**
  * Equal housing statement, in Antonio's wording. This appears in the footer,
