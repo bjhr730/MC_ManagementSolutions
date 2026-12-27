@@ -171,6 +171,21 @@ export default defineConfig({
       filter: (page) =>
         // Utility pages that should not appear in search results.
         !page.includes('/thank-you'),
+      /*
+        Strip the trailing slash so the sitemap agrees with the canonical tag,
+        which Seo.astro builds with the slash removed. Vercel serves /about and
+        /about/ as 200 with no redirect between them, so the canonical is the
+        only thing telling Google which address is the real one - and a sitemap
+        submitting the other spelling of all fifteen inner pages argues against
+        it. Google follows the canonical and the pages still index, but every
+        one comes back as "Alternate page with proper canonical tag", which
+        reads like fifteen errors to whoever opens the report. The root stays
+        "/" because an empty path is not a URL.
+      */
+      serialize: (item) => ({
+        ...item,
+        url: item.url.replace(/(?<!\/\/)\/$/, ''),
+      }),
     }),
   ],
   vite: {
