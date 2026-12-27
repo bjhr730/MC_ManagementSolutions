@@ -157,11 +157,11 @@ export const LEGAL_REVIEW_DATE: string | null = null;
  * /fair-housing is not dated - he has not given it one - so it still reads
  * "Draft - not yet reviewed".
  *
- * The date is a week in the future, which is normal for documents timed to
- * launch, but means the site currently serves two that are not yet in
- * effect.
+ * Was "January 2027" until the launch was brought forward. A date a week
+ * out is normal for documents timed to a launch, but this launch is now
+ * this week, so it would have shipped two documents not yet in effect.
  */
-export const LEGAL_EFFECTIVE = 'January 2027';
+export const LEGAL_EFFECTIVE = 'December 2026';
 
 export const LEGAL_LAST_UPDATED =
   LEGAL_REVIEW_DATE ?? 'Draft — not yet reviewed';
